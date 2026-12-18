@@ -63,6 +63,15 @@ i.ffia{font-style:italic;font-weight:700}
 .cover.lt .hslides{background:#fff}
 .cv-shade{transition:opacity .8s ease}.cover.lt .cv-shade{opacity:0}
 .cover.xm #hlink{display:none}
+.cover{container-type:size}
+.hslides img[data-xm]{transition:opacity .8s ease,filter 1.4s ease}
+.hslides.xr img[data-xm]{filter:none}
+.xmb{position:absolute;inset:0;margin:auto;width:min(100cqw,calc(100cqh*var(--ar)));height:min(100cqh,calc(100cqw/var(--ar)));container-type:inline-size;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.cover.xw .xmb{opacity:1;visibility:visible;transition:opacity .45s ease}
+#hxm{position:absolute;transform:translate(-50%,-50%);width:min(88px,22cqw);height:min(88px,22cqw);border-radius:50%;background:var(--red);color:#fff;font-size:16px;font-weight:400;letter-spacing:.02em;pointer-events:auto;animation:xmp 2s ease-out infinite}
+#hxm:hover{background:#c8242a}
+#hxm:focus-visible{outline:1.5px solid #111;outline-offset:5px}
+@keyframes xmp{0%{box-shadow:0 0 0 0 rgba(225,45,48,.5)}70%,100%{box-shadow:0 0 0 18px rgba(225,45,48,0)}}
 .cover.lt .hd i{background:rgba(0,0,0,.26)}.cover.lt .hd[aria-current=true] i{background:#111}
 .cover.lt #hplay svg{stroke:rgba(0,0,0,.78)}
 .cover.lt .hlang button{color:rgba(0,0,0,.55)}.cover.lt .hlang button:hover,.cover.lt .hlang button[aria-pressed=true]{color:#000}
@@ -74,10 +83,10 @@ i.ffia{font-style:italic;font-weight:700}
 .cv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .hnav,#hdots{display:flex;align-items:center;min-width:0}
 .hnav{flex:0 1 auto}
-.hd{flex:0 1 30px;width:30px;min-width:9px;height:44px;display:grid;place-items:center}
-.hd i{display:block;width:calc(100% - 7px);max-width:22px;height:1.5px;background:rgba(255,255,255,.42);transition:background .3s}
+.hd{flex:0 1 30px;width:30px;min-width:0;height:44px;display:grid;place-items:center}
+.hd i{display:block;width:max(2px,calc(100% - 7px));max-width:22px;height:1.5px;background:rgba(255,255,255,.42);transition:background .3s}
 .hd[aria-current=true] i{background:#fff}
-#hplay{width:44px;height:44px;display:grid;place-items:center;margin-left:4px}
+#hplay{flex:none;width:44px;height:44px;display:grid;place-items:center;margin-left:4px}
 #hplay svg{width:16px;height:16px;fill:none;stroke:rgba(255,255,255,.88);stroke-width:1.5;stroke-linejoin:round}
 .hlang{display:flex;flex:none;font-weight:400}
 .hlang button{min-width:42px;min-height:44px;color:rgba(255,255,255,.7);font-size:15px}
@@ -95,6 +104,7 @@ i.ffia{font-style:italic;font-weight:700}
 </style>
 <main id="v-cover" class="cover" aria-label="Proyectos destacados" data-ta="h.label">
 <div class="hslides" id="hslides"></div>
+<div class="xmb" id="hxmb"><button id="hxm" data-t="h.xm" data-ta="h.xma">Pulsa</button></div>
 <div class="cv-shade" aria-hidden="true"></div>
 <div class="cv-cap"><div class="wrap">
 <a id="hlink" href="#proyectos"><h2 id="htitle"></h2><p id="hplace"></p></a>
@@ -419,7 +429,7 @@ const P=[
 ];
 const TEAM=[['Joan Farrés','ceo_m','joan-farres',600],['Montse Frias','ceo_f','montse-frias',600],['Marc Gomis','arq_m','marc-gomis',400],['Laia Jiménez','arq_f','laia-jimenez',400],['Julio Fuentes','arq_m','julio-fuentes',400],['Joan Carles Carreras','at','joan-carles-carreras',400],['Ilyes Abdelkader Hammoudi','ai','ilyes-abdelkader-hammoudi',400],['Pere Prats','arq_m','pere-prats',400],['Albert Barranco','arq_m','albert-barranco',400],['Emilie Moreau','bim_f','emilie-moreau',400],['Jessica Quispe','arq_f','jessica-quispe',560]];
 const T={
-es:{'h.label':'Proyectos destacados','h.pause':'Pausar','h.play':'Reproducir','nav.proyectos':'Proyectos','nav.estudio':'Estudio','nav.contacto':'Contacto','lang':'Idioma','ui.search':'Buscar','ui.menu':'Menú','ui.close':'Cerrar',
+es:{'h.label':'Proyectos destacados','h.xm':'Pulsa','h.xma':'Pulsa para ver la felicitación en color','h.pause':'Pausar','h.play':'Reproducir','nav.proyectos':'Proyectos','nav.estudio':'Estudio','nav.contacto':'Contacto','lang':'Idioma','ui.search':'Buscar','ui.menu':'Menú','ui.close':'Cerrar',
  's.ph':'Buscar proyecto, lugar o cliente','s.none':'Ningún proyecto encontrado.','fl.all':'Todo','fl.n':n=>`${n} ${n==1?'proyecto':'proyectos'}`,'fl.clear':'Quitar filtro',
  'cs.pl':'Plurifamiliar','cs.un':'Unifamiliar','cs.eq':'Equipamientos','c.pl':'Plurifamiliar','c.un':'Unifamiliar','c.eq':'Equipamientos e infraestructuras',
  'fs.fin':'Terminados','fs.cur':'En curso','fs.pro':'En proyecto','fs.con':'Concursos','e.cur':'En curso','e.fin':'Finalizado','e.pro':'Proyecto','e.con':'Concurso','ty.new':'Obra nueva','ty.ref':'Reforma','ty.pl':'Plurifamiliar','ty.inf':'Infraestructura',
@@ -432,7 +442,7 @@ es:{'h.label':'Proyectos destacados','h.pause':'Pausar','h.play':'Reproducir','n
  'tm.ceo_m':'arquitecto y CEO','tm.ceo_f':'arquitecta y CEO','tm.arq_m':'arquitecto','tm.arq_f':'arquitecta','tm.at':'arquitecto técnico','tm.ai':'arquitecto y diseñador de interiores','tm.bim_f':'consultora BIM',
  'ct.label':'Contacto','ct.lead':'Cuéntanos tu proyecto.','ct.mail':'Correo','ct.addr':'Dirección','ct.copy':'Copiar correo','ct.copied':'Correo copiado',
  'ft.legal':'Aviso legal','ft.priv':'Privacidad','ft.draft':'Borrador v11 · portfolio de junio de 2025 y fotos de obra'},
-ca:{'h.label':'Projectes destacats','h.pause':'Pausa','h.play':'Reprodueix','nav.proyectos':'Projectes','nav.estudio':'Estudi','nav.contacto':'Contacte','lang':'Idioma','ui.search':'Cercar','ui.menu':'Menú','ui.close':'Tancar',
+ca:{'h.label':'Projectes destacats','h.xm':'Prem','h.xma':'Prem per veure la felicitació en color','h.pause':'Pausa','h.play':'Reprodueix','nav.proyectos':'Projectes','nav.estudio':'Estudi','nav.contacto':'Contacte','lang':'Idioma','ui.search':'Cercar','ui.menu':'Menú','ui.close':'Tancar',
  's.ph':'Cerca projecte, lloc o client','s.none':'Cap projecte trobat.','fl.all':'Tot','fl.n':n=>`${n} ${n==1?'projecte':'projectes'}`,'fl.clear':'Treure el filtre',
  'cs.pl':'Plurifamiliar','cs.un':'Unifamiliar','cs.eq':'Equipaments','c.pl':'Plurifamiliar','c.un':'Unifamiliar','c.eq':'Equipaments i infraestructures',
  'fs.fin':'Acabats','fs.cur':'En curs','fs.pro':'En projecte','fs.con':'Concursos','e.cur':'En curs','e.fin':'Finalitzat','e.pro':'Projecte','e.con':'Concurs','ty.new':'Obra nova','ty.ref':'Reforma','ty.pl':'Plurifamiliar','ty.inf':'Infraestructura',
@@ -445,7 +455,7 @@ ca:{'h.label':'Projectes destacats','h.pause':'Pausa','h.play':'Reprodueix','nav
  'tm.ceo_m':'arquitecte i CEO','tm.ceo_f':'arquitecta i CEO','tm.arq_m':'arquitecte','tm.arq_f':'arquitecta','tm.at':'arquitecte tècnic','tm.ai':"arquitecte i dissenyador d'interiors",'tm.bim_f':'consultora BIM',
  'ct.label':'Contacte','ct.lead':"Explica'ns el teu projecte.",'ct.mail':'Correu','ct.addr':'Adreça','ct.copy':'Copiar correu','ct.copied':'Correu copiat',
  'ft.legal':'Avís legal','ft.priv':'Privacitat','ft.draft':'Esborrany v11 · portfolio de juny de 2025 i fotos d’obra'},
-en:{'h.label':'Featured projects','h.pause':'Pause','h.play':'Play','nav.proyectos':'Projects','nav.estudio':'Studio','nav.contacto':'Contact','lang':'Language','ui.search':'Search','ui.menu':'Menu','ui.close':'Close',
+en:{'h.label':'Featured projects','h.xm':'Press','h.xma':'Press to see the greeting in colour','h.pause':'Pause','h.play':'Play','nav.proyectos':'Projects','nav.estudio':'Studio','nav.contacto':'Contact','lang':'Language','ui.search':'Search','ui.menu':'Menu','ui.close':'Close',
  's.ph':'Search project, place or client','s.none':'No projects found.','fl.all':'All','fl.n':n=>`${n} ${n==1?'project':'projects'}`,'fl.clear':'Clear filter',
  'cs.pl':'Multi-family','cs.un':'Single-family','cs.eq':'Facilities','c.pl':'Multi-family housing','c.un':'Single-family housing','c.eq':'Facilities & infrastructure',
  'fs.fin':'Completed','fs.cur':'In progress','fs.pro':'Design stage','fs.con':'Competitions','e.cur':'In progress','e.fin':'Completed','e.pro':'Design stage','e.con':'Competition','ty.new':'New build','ty.ref':'Renovation','ty.pl':'Multi-family','ty.inf':'Infrastructure',
@@ -530,12 +540,14 @@ const renderStatic=()=>{
  renderTeam();
 };
 /* portada dinámica */
-const XMAS={s:'',xm:1,lt:1,dur:1500,until:'2027-01-07T00:00:00+01:00',n:{es:'¡Feliz Navidad y próspero 2027!',ca:'Bon Nadal i feliç 2027!',en:'Merry Christmas and a Happy 2027!'},ph:[{f:'img/navidad-2027.jpg',w:1320,h:2270}]};
+const XMAS={s:'',xm:1,lt:1,dur:1500,bx:55,by:49,hold:2800,until:'2027-01-07T00:00:00+01:00',n:{es:'¡Feliz Navidad y próspero 2027!',ca:'Bon Nadal i feliç 2027!',en:'Merry Christmas and a Happy 2027!'},ph:[{f:'img/navidad-2027.jpg',w:1320,h:2270}]};
 const HP=[...(Date.now()<Date.parse(XMAS.until)?[XMAS]:[]),...P.filter(p=>p.ph.length)];
 const hs=$('#hslides'),hdots=$('#hdots'),hplayB=$('#hplay');
-let hi=0,htimer=null,hpaused=rm,hhover=false;
+let hi=0,htimer=null,hpaused=rm,hhover=false,xmRev=false;
+const xmWait=()=>!!(HP[hi]&&HP[hi].xm&&!xmRev);
+{const b=$('#hxmb'),x=XMAS.ph[0];b.style.setProperty('--ar',x.w/x.h);$('#hxm').style.left=XMAS.bx+'%';$('#hxm').style.top=XMAS.by+'%'}
 const I_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>',I_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-const heroText=()=>{const p=HP[hi];if(!p)return;const xm=!!p.xm;V.cv.classList.toggle('xm',xm);V.cv.classList.toggle('lt',!!p.lt);
+const heroText=()=>{const p=HP[hi];if(!p)return;const xm=!!p.xm;V.cv.classList.toggle('xm',xm);V.cv.classList.toggle('xw',xmWait());V.cv.classList.toggle('lt',!!p.lt);
  $('#htitle').textContent=xm?'':cnm(p);$('#hplace').textContent=xm?'':place(p);if(!xm)$('#hlink').setAttribute('href','#'+p.s);
  HP.forEach((x,i)=>{if(x.xm&&hs.children[i])hs.children[i].alt=nm(x)});
  hdots.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',String(i===hi));b.setAttribute('aria-label',cnm(HP[i]))});
@@ -544,8 +556,11 @@ const hload=i=>{const im=hs.children[(i+HP.length)%HP.length];if(im&&!im.getAttr
 const heroBuild=()=>{hs.innerHTML=HP.map((p,i)=>`<img data-src="${esc(p.ph[0].f)}"${p.xm?' data-xm="1"':''} alt="${esc(nm(p))}" width="${p.ph[0].w}" height="${p.ph[0].h}"${fp(p.ph[0])} decoding="async"${i===hi?' class="on" fetchpriority="high"':''}>`).join('');hload(hi);hload(hi+1);
  hdots.innerHTML=HP.map((_,i)=>`<button class="hd" data-h="${i}"><i></i></button>`).join('');heroText()};
 const hshow=i=>{hi=(i+HP.length)%HP.length;hs.classList.remove('lit');hload(hi);hload(hi+1);hs.querySelectorAll('img').forEach((im,k)=>im.classList.toggle('on',k===hi));heroText()};
-const hrun=()=>{clearTimeout(htimer);htimer=null;if(!hpaused&&!hhover&&view==='cv'&&!document.hidden&&HP.length>1){const step=()=>{hshow(hi+1);htimer=setTimeout(step,HP[hi].dur||2000)};htimer=setTimeout(step,HP[hi].dur||2000)}};
-const hopen=()=>{const p=HP[hi];if(!p)return;clearTimeout(htimer);htimer=null;
+const hrun=()=>{clearTimeout(htimer);htimer=null;if(!hpaused&&!hhover&&view==='cv'&&!document.hidden&&HP.length>1&&!xmWait()){const step=()=>{hshow(hi+1);htimer=xmWait()?null:setTimeout(step,HP[hi].dur||2000)};htimer=setTimeout(step,HP[hi].dur||2000)}};
+const xmReveal=()=>{if(!xmWait())return;const f=$('#hxm').matches(':focus-visible');xmRev=true;hs.classList.remove('press');hs.classList.add('xr');heroText();
+ if(f)hplayB.focus({preventScroll:true});clearTimeout(htimer);htimer=null;hhover=false;
+ if(!hpaused&&view==='cv'&&HP.length>1)htimer=setTimeout(()=>{hshow(hi+1);hrun()},XMAS.hold)};
+const hopen=()=>{const p=HP[hi];if(!p)return;if(xmWait()){xmReveal();return}clearTimeout(htimer);htimer=null;
  if(p.xm){hs.classList.add('lit');htimer=setTimeout(()=>{hs.classList.remove('lit','press');hrun()},3000);return}
  if(rm){location.hash=p.s;return}hs.classList.add('go');setTimeout(()=>{location.hash=p.s},560)};
 const toList=()=>{const y=Math.max(0,$('#fnote').getBoundingClientRect().top+scrollY-84);homeY=y;if(view==='home')scrollTo(0,y)};
@@ -579,6 +594,7 @@ document.addEventListener('click',e=>{
  const l=e.target.closest('.lang button');if(l){setLang(l.dataset.l);return}
  const hd=e.target.closest('#hdots button');if(hd){hshow(Number(hd.dataset.h));hrun();return}
  if(e.target.closest('#hplay')){hpaused=!hpaused;heroText();hrun();return}
+ if(e.target.closest('#hxm')){xmReveal();return}
  if(e.target.closest('#hslides')||e.target.closest('#hlink')){e.preventDefault();hopen();return}
  if(e.target.closest('#b-menu')){openOv('menu',$('#b-menu'));return}
  if(e.target.closest('#b-search')){openOv('search',$('#b-search'));return}
