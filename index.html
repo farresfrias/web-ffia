@@ -470,7 +470,7 @@ en:{'h.label':'Featured projects','h.xm':'Press','h.xma':'Press to see the greet
  'ft.legal':'Legal notice','ft.priv':'Privacy','ft.draft':'Draft v11 · June 2025 portfolio and site photos'}
 };
 let L='es';
-try{const s=localStorage.getItem('ffia-lang');if(s&&T[s])L=s;else{const b=(navigator.language||'es').slice(0,2).toLowerCase();if(T[b])L=b}}catch(err){}
+/* siempre se entra en castellano (Joan, 18/12/2026); el idioma elegido dura mientras se navega y no se guarda */try{localStorage.removeItem('ffia-lang')}catch(err){}
 const $=s=>document.querySelector(s);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st={cat:null,e:null,q:''};
@@ -585,7 +585,7 @@ const route=()=>{
  else{const was=view;show('home');list.querySelectorAll('.it.go').forEach(a=>a.classList.remove('go'));hs.classList.remove('go');document.title=t('nav.proyectos')+' · ffia';if(was!=='home')requestAnimationFrame(()=>scrollTo(0,homeY));else if(h==='proyectos'&&!back)scrollTo(0,0)}
  if(back&&opener&&document.contains(opener)&&!opener.closest('[hidden]'))opener.focus({preventScroll:true});
 };
-const setLang=l=>{if(!T[l]||l===L)return;L=l;try{localStorage.setItem('ffia-lang',l)}catch(err){}renderAll();
+const setLang=l=>{if(!T[l]||l===L)return;L=l;renderAll();
  document.title=view==='pj'&&cur?nm(cur)+' · ffia':view==='st'?t('st.label')+' · ffia':view==='ct'?t('ct.label')+' · ffia':view==='home'?t('nav.proyectos')+' · ffia':'ffia · farrés.frias Architects'};
 const copy=()=>{const b=$('#copy');try{navigator.clipboard.writeText('jfarres@farresfrias.com').then(()=>{b.textContent=t('ct.copied');setTimeout(()=>{b.textContent=t('ct.copy')},1800)}).catch(()=>{b.textContent='jfarres@farresfrias.com'})}catch(err){b.textContent='jfarres@farresfrias.com'}};
 document.addEventListener('click',e=>{
