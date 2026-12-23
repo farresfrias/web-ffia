@@ -115,25 +115,29 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 [data-in]{display:none!important}
 body[data-t=hoy] [data-in~=hoy],body[data-t=plano] [data-in~=plano],body[data-t=tareas] [data-in~=tareas],body[data-t=proy] [data-in~=proy],body[data-t=asis] [data-in~=asis]{display:revert!important}
 body[data-t=hoy] .kpis[data-in]{display:grid!important}body[data-t=hoy] .vivs[data-in]{display:flex!important}body[data-t=hoy] [data-in][hidden]{display:none!important}
-body[data-t=plano] .so[data-in],body[data-t=tareas] .so[data-in],.so{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px;scrollbar-width:none}body:not([data-t=plano]):not([data-t=tareas]) .so[data-in]{display:none!important}
+
 .so .small{flex:none!important}.so button{flex:none}
-body[data-t=plano] .ctl[data-in]:not(.fx){display:flex!important}.fx[data-in]{display:none!important}body.flt:not([data-t=hoy]):not([data-t=asis]) .fx[data-in]{display:flex!important;padding:0 0 14px}
+body[data-t=plano] .ctl[data-in]:not(.fx){display:flex!important}.fx[data-in]{display:none!important}
 body[data-t=tareas] .two[data-in]{display:grid!important}.fig[data-in]{margin-top:6px}
 body[data-t=tareas] #s1,body[data-t=proy] #s1{padding-bottom:0!important}body[data-t=proy]:not(.flt) #s1{display:none!important}
-#s4 h2,#aiSec h2{display:none}#filt{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}#filt button{flex:none}
+#s4 h2,#aiSec h2{display:none}#filt{margin-bottom:10px}#filt label{max-width:none!important}
 #dlg{margin:auto 0 0;width:100vw;max-width:none;border:0;border-radius:18px 18px 0 0}.find{max-width:none}
 body.ai,.ai{background:var(--bg)!important}.hoy .hh b{display:none}
 body[data-t]:not(.flt) .fx[data-in][data-in]{display:none!important}
 }
+</style>
+<style>
+#filt label{max-width:280px}#fEst.on{border:2px solid var(--blue)}.mo{display:none!important}#fInf{align-self:center}#fInf:empty{display:none}
+@media(max-width:700px){body[data-t] .so[data-in][data-in],.so{display:none!important}.so2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}body[data-t=plano] .so2[data-in],body[data-t=tareas] .so2[data-in]{display:grid!important}.so2 label.small,.so2 label.small.mo{display:grid!important;gap:4px;white-space:normal}.so2 select{width:100%;min-width:0}body.flt[data-t] .fx[data-in]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px!important;margin:0 0 12px;background:var(--soft);border-radius:14px}.fx label{max-width:none!important;width:auto!important}#fClr,#fInf{grid-column:1/-1}#bF.on{background:var(--ink);color:var(--bg)}}
 </style>
 <div id="bar"><b id="bT">Lo primero</b><button type="button" id="bF" aria-pressed="false">Filtros</button><button type="button" data-cuenta>Cuenta</button><button type="button" class="pri" id="bAdd" aria-label="Añadir">+</button></div>
 <section class="band" id="s1" data-in="hoy plano tareas proy"><div class="wrap">
 <header data-in="hoy"><div><h1>Planificación de trabajos</h1><div class="small"><span id="today"></span> · Pasvaltec, según el listado del 22/12/2026</div></div>
 <div class="adds" role="group" aria-label="Añadir"><button class="pri" data-add="proyecto">+ Proyecto</button><button class="pri" data-add="obra">+ Obra</button><button class="pri" data-add="tarea">+ Tarea</button><button data-add="asignar">Asignar responsable</button><button data-cuenta>Cuenta</button></div><div class="hoy" id="hoy" role="region" aria-label="Prioridad alta"><div class="hh"><b>Lo primero</b></div><p class="empty">Cargando…</p></div></header>
 <div class="kpis" id="kpis" data-in="hoy"></div><div id="kpiList" data-in="hoy" class="kl" hidden></div><div class="vivs" id="vivs" data-in="hoy"></div>
-<div class="ctl fx" data-in="plano tareas proy"><label class="small">Proyecto<select id="fProj"></select></label><label class="small">Empresa<select id="fEmp"></select></label><label class="small">Arquitecto<select id="fArq"></select></label><label class="small">Responsable<select id="fResp"></select></label><label class="small">Fase<select id="fFase"></select></label><button id="fClr" hidden>Quitar filtros</button></div>
+<div class="ctl fx" data-in="plano tareas proy"><label class="small">Proyecto<select id="fProj"></select></label><label class="small">Empresa<select id="fEmp"></select></label><label class="small">Arquitecto<select id="fArq"></select></label><label class="small">Responsable<select id="fResp"></select></label><label class="small">Fase<select id="fFase"></select></label><label class="small">Zona<select id="fZona"></select></label><label class="small">Prioridad<select id="fPrio"></select></label><button id="fClr" hidden>Quitar filtros</button><span class="small" id="fInf" role="status"></span></div>
 <div class="filters so" data-in="plano tareas" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
-<div class="so2" data-in="plano tareas"><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
+<div class="so2" data-in="plano tareas"><label class="small mo">Ordenar por<select data-sortm aria-label="Ordenar por"></select></label><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
 <div class="ctl" data-in="plano"><div class="seg" role="group" aria-label="Vista del plano"><button data-v="avance" aria-pressed="true">Avance</button><button data-v="cal" aria-pressed="false">Calendario</button></div><div class="seg" id="hz" role="group" aria-label="Horizonte" hidden>
 <button data-r="4" aria-pressed="true">4 sem</button><button data-r="12">12 sem</button><button data-r="26">6 meses</button></div>
 <div class="legend" id="leg"></div></div>
@@ -220,8 +224,8 @@ label.small{display:grid;gap:4px}
 <h2>Proyectos</h2>
 <input type="search" class="find" id="fQ" placeholder="Buscar proyecto, cliente, municipio…" aria-label="Buscar proyecto">
 <button type="button" data-xls style="margin:0 0 14px">Exportar a Excel</button>
-<div class="filters" id="filt"></div><div class="filters so" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
-<div class="so2"><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
+<div id="filt"><label class="small">Mostrar<select id="fEst"></select></label></div><div class="filters so" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
+<div class="so2"><label class="small mo">Ordenar por<select data-sortm aria-label="Ordenar por"></select></label><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
 <div id="plist"></div>
 <p class="small" id="seedNote"></p><datalist id="respList"></datalist>
 </div></section>
@@ -304,7 +308,7 @@ g('cf').addEventListener('submit',async e=>{e.preventDefault();const {error}=awa
  g('xs').addEventListener('click',async()=>{if(!F)return;if(movil()){try{await navigator.share({files:[F]});g('xls').close()}catch(x){if(x.name!=='AbortError')baja()}}else baja()});
  g('xc').addEventListener('click',()=>g('xls').close())}
 /* si hay una versión nueva publicada, la carga sola cuando nadie está escribiendo */
-{const V='23/12 18:42 1be0';let last=0,busy=false;g('cv').textContent='Versión '+V;for(const x of['input','change','pointerdown'])addEventListener(x,()=>{last=Date.now()},true);
+{const V='23/12 20:43 fd0b';let last=0,busy=false;g('cv').textContent='Versión '+V;for(const x of['input','change','pointerdown'])addEventListener(x,()=>{last=Date.now()},true);
  async function mira(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(r.ok){const n=(await r.json()).v;let ya='';try{ya=sessionStorage.getItem('pasvaltec-v')||''}catch(e){}
    if(n&&n!==V&&ya!==n&&!fly.size&&Date.now()-last>4000&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){await fetch(location.pathname,{cache:'reload'});try{sessionStorage.setItem('pasvaltec-v',n)}catch(e){}location.reload()}}}catch(e){}finally{busy=false}}
  document.addEventListener('visibilitychange',mira);addEventListener('pageshow',mira);setInterval(mira,60000)}
@@ -329,7 +333,8 @@ const days=d=>Math.round((d-today)/864e5);
 const col=p=>COLORS[p.color]||COLORS.gris;
 $('#today').textContent='Hoy, '+new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(today);
 
-const openG=new Set(),seenG=new Set();let P=[],range=4,filter='activos',open=null,store=null,fProj='',fResp='',fFase='';const NONE='__none',isPer=()=>false,T0=ds(today);let fEmp='',fArq='',hReady=false,view='avance';const eOk=p=>(!fEmp||(p.emp||'')===fEmp)&&(!fArq||(fArq===NONE?!p.arq:p.arq===fArq));
+const openG=new Set(),seenG=new Set();let P=[],range=4,filter='activos',open=null,store=null,fProj='',fResp='',fFase='';const NONE='__none',isPer=()=>false,T0=ds(today);let fEmp='',fArq='',fZona='',fPrio='',hReady=false,view='avance';const eOk=p=>(!fEmp||(p.emp||'')===fEmp)&&(!fArq||(fArq===NONE?!p.arq:p.arq===fArq))&&(!fZona||(fZona===NONE?!zn(p):zn(p)===fZona))&&(!fPrio||String(p.prio||2)===fPrio);
+const nFil=()=>[fProj,fResp,fFase,fEmp,fArq,fZona,fPrio].filter(Boolean).length,stOk=p=>filter==='todos'||(filter==='activos'?live(p):p.status===filter);
 /* un mismo nombre para cada persona, se escriba como se escriba */
 const sinT=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),ALIAS={'joan':'Joan Farrés','joan farres':'Joan Farrés','joan ferres':'Joan Farrés','joan farres herrera':'Joan Farrés'};
 const per=s=>ALIAS[sinT(s)]||String(s||'').trim().replace(/\s+/g,' ').replace(/(^|[\s-])(\p{Ll})/gu,(_,a,b)=>a+b.toUpperCase());
@@ -402,7 +407,7 @@ function kpis(){const ms=allMs().filter(x=>!x.m.done&&live(x.p));
  $('#vivs').innerHTML=`<span class="l">Viviendas</span>`+FASES.filter(f=>f!=='wip').map(f=>`<span><b>${fmtN(sum(ac.filter(p=>fz(p)===f)))}</b>${FL[f].toLowerCase()}</span>`).join('')+`<span class="t"><b>${fmtN(sum(ac))}</b>en total · ${eur(ac)}</span>`+(ac.some(hr)?`<span><b>${fmtN(ac.reduce((a,p)=>a+pz(p),0))}</b>plazas en ${ac.filter(hr).length} hoteles y residencias${ac.some(p=>hr(p)&&!pz(p))?' ('+ac.filter(p=>hr(p)&&!pz(p)).length+' sin anotar)':''}</span>`:'')+(wi.length?`<span class="l">Aparte, WIP: ${fmtN(sum(wi))} viviendas · ${eur(wi)}</span>`:'')+`<span class="l">Importe a 250.000 € por unidad, como en el listado; cada hotel o residencia cuenta como 1 unidad.</span>`}
 
 function kList(l){const el=$('#kpiList');if(!l){el.hidden=true;el.innerHTML='';return}
- const ov=kOpen==='over',f=fProj||fResp||fFase||fEmp||fArq;l=l.slice().sort((a,b)=>a.m.date<b.m.date?-1:a.m.date>b.m.date?1:ord(a.p,b.p));
+ const ov=kOpen==='over',f=nFil();l=l.slice().sort((a,b)=>a.m.date<b.m.date?-1:a.m.date>b.m.date?1:ord(a.p,b.p));
  el.className='kl'+(ov?' warn':'');el.hidden=false;
  el.innerHTML=`<div class="hd"><b>${ov?'Hitos vencidos':'Hitos en los próximos 14 días'}</b><span class="cnt">${l.length}</span><button type="button" class="x" data-kpi="${kOpen}" aria-label="Cerrar la lista">×</button><span class="small">${ov?'Del más antiguo al más reciente':'Por fecha'}${f?' · con los filtros de arriba':''}${l.length?'. Marca la casilla si ya está hecho, o pulsa el título para abrir su proyecto.':''}</span></div>`+(l.length?`<ul class="list">${l.map(x=>li(x,true,true)).join('')}</ul>`:`<p class="empty">${ov?'No hay hitos vencidos.':'No hay hitos en los próximos 14 días.'}</p>`)}
 function li(x,showChk,go){const d=pd(x.m.date);const n=d?days(d):null;
@@ -487,7 +492,8 @@ const stT=p=>[p.obE&&'obra: '+p.obE.toLowerCase(),p.pyE&&'proyecto: '+p.pyE].fil
 function hoy(){const el=$('#hoy');if(!el)return;const l=P.filter(p=>live(p)&&p.prio===1).filter(pOk).sort((a,b)=>(a.ord||9)-(b.ord||9)||ord(a,b));let g=[1,2,3,0].map(k=>[k,l.filter(p=>(p.ord||0)===k)]).filter(x=>x[1].length);
  el.innerHTML=`<div class="hh"><b>Lo primero</b><span class="small">prioridad alta, por orden</span><span class="cnt">${l.length}</span></div>`+(!hReady?'<p class="empty">Cargando…</p>':g.length?`<div class="og">${g.map(([k,r])=>`<div><h3>${k?'Orden '+k:'Sin orden'}</h3><ul class="hl">${r.map(p=>`<li><button type="button" class="hb" data-go="${esc(p.id)}"><i class="dot" style="background:${col(p)}"></i><span><b>${esc(p.name)}</b><span class="small">${esc(stT(p))}</span></span></button></li>`).join('')}</ul></div>`).join('')}</div>`:'<p class="empty">Nada en prioridad alta con estos filtros.</p>')}
 
-function filters(){document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortMode));document.querySelectorAll('[data-sort2]').forEach(e=>{e.innerHTML=opt([['','— (nada más)'],...Object.entries(MO).filter(([k])=>k!==sortMode)],s2());e.classList.toggle('on',!!s2())});const f=['activos','todos',...STAT];$('#filt').innerHTML=f.map(x=>`<button data-f="${x}" aria-pressed="${x===filter}">${x==='activos'?'Activos y WIP':x==='activo'?'Solo activos':x==='wip'?'WIP':x[0].toUpperCase()+x.slice(1)}</button>`).join('')}
+function filters(){document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortMode));document.querySelectorAll('[data-sort2]').forEach(e=>{e.innerHTML=opt([['','— (nada más)'],...Object.entries(MO).filter(([k])=>k!==sortMode)],s2());e.classList.toggle('on',!!s2())});document.querySelectorAll('[data-sortm]').forEach(e=>{e.innerHTML=opt(Object.entries(MO),sortMode)});
+ const b=P.filter(pOk),EL={activos:'Activos y WIP',todos:'Todos',activo:'Solo activos',wip:'Solo WIP',parada:'Parados',cancelado:'Cancelados',terminado:'Terminados'};$('#fEst').innerHTML=opt(['activos','todos',...STAT].map(k=>[k,EL[k]+' ('+b.filter(p=>k==='todos'||(k==='activos'?live(p):p.status===k)).length+')']),filter);$('#fEst').classList.toggle('on',filter!=='activos')}
 
 function opt(list,v){return list.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('')}
 const msRow=m=>`<div class="ms" data-m="${esc(m.id)}"><input type="checkbox" class="chk" data-mk="done"${m.done?' checked':''} aria-label="Hecho"><input class="ti" data-mk="title" value="${esc(m.title)}" aria-label="Título"><input type="date" data-mk="date" value="${esc(m.date)}" aria-label="Fecha"><select data-mk="kind" aria-label="Tipo">${opt(Object.entries(KIND),m.kind)}</select><input class="rs${rn(m)?(isMe(rn(m))?' me':' tm'):''}" data-mk="resp" list="respList" value="${esc(m.resp)}" placeholder="Responsable" aria-label="Responsable"><input class="no" data-mk="note" value="${esc(m.note)}" placeholder="Nota" aria-label="Nota"><button class="cf${m.tent?' t':''}" data-tog="${esc(m.id)}" aria-pressed="${!!m.tent}" title="${m.tent?'Sin confirmar: pulsa para confirmar':'Confirmado: pulsa para marcar sin confirmar'}" aria-label="Sin confirmar">${m.tent?'?':'✓'}</button><button class="x" data-del="${esc(m.id)}" aria-label="Borrar hito">×</button></div>`;
@@ -544,7 +550,7 @@ function card(p){if(mob())return rowP(p);const ms=(p.milestones||[]).slice().sor
 let deferred=false;
 function plist(){if($('#plist').contains(document.activeElement)&&document.activeElement.matches('input:not([type=checkbox]),textarea')){deferred=true;return}
  deferred=false;const order=ord;const pf=$('#plist form[data-padd]'),keep=pf?[pf.elements.t.value,pf.elements.d.value]:null;
- const v=P.filter(pOk).filter(qOk).filter(p=>filter==='todos'||(filter==='activos'?live(p):p.status===filter)).sort(order);
+ const v=P.filter(pOk).filter(qOk).filter(stOk).sort(order);
  $('#plist').innerHTML=v.length?[...new Set(v.map(p=>grp(p)[1]))].map(f=>{const g=v.filter(p=>grp(p)[1]===f);return g.length?`<h3 class="fase">${esc(f)} <span class="cnt">${g.length}</span>${sumU(g)?` <span class="small">· ${sumU(g)}</span>`:''}</h3>`+g.map(card).join(''):''}).join(''):'<p class="empty">No hay proyectos en este filtro.</p>';const nf=keep&&$('#plist form[data-padd]');if(nf){nf.elements.t.value=keep[0];nf.elements.d.value=keep[1]}}
 $('#plist').addEventListener('focusout',()=>setTimeout(()=>{if(deferred)plist()},50));
 
@@ -556,12 +562,13 @@ function topFilters(){const ppl=people();if(fProj&&!byId(fProj))fProj='';if(fRes
  $('#fFase').innerHTML='<option value="">Todas</option>'+FASES.map(f=>`<option value="${f}"${f===fFase?' selected':''}>${FL[f]}</option>`).join('');$('#fFase').classList.toggle('on',!!fFase);
  const uq=k=>[...new Set(P.map(p=>p[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));if(fEmp&&!uq('emp').includes(fEmp))fEmp='';if(fArq&&fArq!==NONE&&!uq('arq').includes(fArq))fArq='';
  $('#fEmp').innerHTML=opt([['','Todas'],...uq('emp').map(x=>[x,x])],fEmp);$('#fArq').innerHTML=opt([['','Todos'],...uq('arq').map(x=>[x,x]),[NONE,'Sin anotar']],fArq);$('#fEmp').classList.toggle('on',!!fEmp);$('#fArq').classList.toggle('on',!!fArq);
- $('#fProj').classList.toggle('on',!!fProj);$('#fResp').classList.toggle('on',!!fResp);$('#fClr').hidden=!(fProj||fResp||fFase||fEmp||fArq);
+ $('#fProj').classList.toggle('on',!!fProj);$('#fResp').classList.toggle('on',!!fResp);$('#fZona').innerHTML=opt([['','Todas'],...[...new Set(P.map(zn).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(x=>[x,x]),[NONE,'Sin anotar']],fZona);$('#fPrio').innerHTML=opt([['','Todas'],['1','Alta'],['2','Normal'],['3','Baja']],fPrio);$('#fZona').classList.toggle('on',!!fZona);$('#fPrio').classList.toggle('on',!!fPrio);
+ {const n=nFil(),v=P.filter(live).filter(pOk).length;$('#fClr').hidden=!n;$('#bF').textContent=n?'Filtros · '+n:'Filtros';$('#bF').classList.toggle('on',!!n);$('#fInf').textContent=n?(v===1?'Hay 1 proyecto en marcha con estos filtros.':'Hay '+v+' proyectos en marcha con estos filtros.'):''}
  $('#respList').innerHTML=ppl.map(n=>`<option value="${esc(n)}">`).join('')}
 function render(){topFilters();kpis();lists();draw();filters();plist();hoy();if(shId)sheet()}
 
 const byId=id=>P.find(p=>p.id===id);
-function reveal(p){if(!pOk(p)){fEmp=fArq=fProj=fResp=fFase='';render()}}
+function reveal(p){if(!pOk(p)){fEmp=fArq=fZona=fPrio=fProj=fResp=fFase='';render()}}
 function save(p,now){p.updated=new Date().toISOString();clearTimeout(timers[p.id]);timers[p.id]=setTimeout(()=>flush(p.id),now?0:600);}
 function flush(id){delete timers[id];const p=byId(id);if(!p)return;const body=JSON.parse(JSON.stringify(p));delete body.id;
  queue[id]=(queue[id]||Promise.resolve()).then(()=>store.set(id,body)).catch(e=>msg('No se pudo guardar: '+(e&&e.message||e)))}
@@ -574,6 +581,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.matches('select[data-k=arq]')&&t.value===OTRO){const i=document.createElement('input');i.dataset.k='arq';i.placeholder='Nombre del arquitecto';i.autocomplete='off';i.maxLength=80;t.replaceWith(i);i.focus();i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}});i.addEventListener('blur',()=>setTimeout(()=>{if(shId)sheet();plist()},0));return}
  if(t.matches('input[data-k=resp],input[data-mk=resp],input[data-k=help]')){t.value=t.dataset.k==='help'?t.value.split(',').map(per).filter(Boolean).join(', '):per(t.value)}
  if(t.matches('input[data-k=arq]')){const v=ALIAS[sinT(t.value)]||t.value.replace(/\s+/g,' ').trim(),y=arqO().find(x=>x[0]&&x[0]!==OTRO&&sinT(x[0])===sinT(v)&&x[0]!==v);const p0=byId(t.closest('.ed')?.dataset.id);if(!v&&p0){save(p0);return}t.value=y&&P.some(p=>p!==p0&&p.arq===y[0])?y[0]:v}
+ if(t.matches('[data-sortm]')){setSort(t.value);render();return}
  if(t.matches('[data-sort2]')){sort2=t.value;try{localStorage.setItem('pasvaltec-sort2',sort2)}catch(e){}render();return}
  if(t.matches('.list .qd')){const p=byId(t.dataset.p),m=p&&p.milestones.find(x=>x.id===t.dataset.m);if(m&&t.value){m.date=t.value;save(p,1);render()}return}
  if(t.matches('.list .chk')){const p=byId(t.dataset.p),m=p&&p.milestones.find(x=>x.id===t.dataset.m);if(m){m.done=true;m.doneOn=T0;save(p,1);render()}return}
@@ -593,7 +601,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,g.st');if
  if(t.dataset.focus){const id=t.dataset.focus;fProj=fProj===id?'':id;fResp='';fFase='';render();window.scrollTo({top:0,behavior:'smooth'});return}
  if(t.dataset.sort){setSort(t.dataset.sort);render();return}
  if(t.dataset.up||t.dataset.dn){const id=t.dataset.up||t.dataset.dn;moveTo(id,posOf(id)+(t.dataset.up?-1:1));$('#c-'+CSS.escape(id))?.querySelector(t.dataset.up?'[data-up]':'[data-dn]')?.focus();return}
- if(t.dataset.f){filter=t.dataset.f;filters();plist();return}
  if(t.matches('g.st')||t.dataset.open){const id=t.dataset.p||t.dataset.open;open=open===id&&t.dataset.open?null:id;const p=byId(id);if(p)reveal(p);if(p&&!(filter==='todos'||(filter==='activos'?live(p):p.status===filter))){filter='todos';filters()}plist();if(open)$('#c-'+CSS.escape(id))?.scrollIntoView({behavior:'smooth',block:'start'});return}
  const ed=t.closest('.ed');const p=ed&&byId(ed.dataset.id);
  if(p&&t.hasAttribute('data-addt')){openDlg('tarea',{proj:p.id});return}
@@ -606,9 +613,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,g.st');if
 $('#fProj').addEventListener('change',e=>{fProj=e.target.value;render()});
 $('#fResp').addEventListener('change',e=>{fResp=e.target.value;render()});
 $('#fFase').addEventListener('change',e=>{fFase=e.target.value;render()});
+$('#fZona').addEventListener('change',e=>{fZona=e.target.value;render()});
+$('#fPrio').addEventListener('change',e=>{fPrio=e.target.value;render()});
+$('#fEst').addEventListener('change',e=>{filter=e.target.value;filters();plist()});
 $('#fEmp').addEventListener('change',e=>{fEmp=e.target.value;render()});
 $('#fArq').addEventListener('change',e=>{fArq=e.target.value;render()});
-$('#fClr').addEventListener('click',()=>{fEmp=fArq='';fProj='';fResp='';fFase='';render()});
+$('#fClr').addEventListener('click',()=>{fEmp=fArq=fZona=fPrio='';fProj='';fResp='';fFase='';render()});
 
 /* altas y asignación */
 const NEW='__new';let dMode=null,dAuto=true;
@@ -647,7 +657,7 @@ $('#dForm').addEventListener('submit',e=>{e.preventDefault();const bad=(t,id)=>{
   if((fProj&&fProj!==p.id)||(fFase&&fFase!==fz(p)))fProj=fFase='';if(fResp&&fResp!==(who||NONE))fResp='';openG.add(who?who.toLowerCase():NONE);msg('Tarea añadida en '+dnf(p)+to)}
  else if(dMode==='asignar'){const w=val('dWhat'),m=w&&p.milestones.find(x=>x.id===w);if(w&&!m)return bad('Esa tarea ya no existe; elige otra.','dWhat');(m||p).resp=who;save(p,1);if(who)openG.add(who.toLowerCase());msg((m?m.title+' ('+dnf(p)+')':dnf(p))+to)}
  else{const q=dMode==='sub'?byId(val('dPar')):null;if(dMode==='sub'&&!q)return bad('Elige dentro de qué proyecto va.','dPar');const f=q?fz(q):dMode,n={id:'p'+uid(),fase:f,...(q?{parent:q.id}:{}),order:(q?kids(q):P.filter(x=>!par(x)&&fz(x)===f)).reduce((a,x)=>Math.max(a,x.order||0),0)+1,code:val('dCode'),name:val('dName'),client:val('dClient'),tipo:val('dTipo'),...(hr({tipo:val('dTipo')})?{viv:1,plz:val('dViv')===''?'':nat(val('dViv'))}:{viv:val('dViv')===''?'':nat(val('dViv'))}),resp:who,help:val('dHelp'),emp:val('dEmp'),arq:val('dArq')===OTRO?(ALIAS[sinT(val('dArqN'))]||(arqO().find(x=>x[0]&&sinT(x[0])===sinT(val('dArqN')))||[])[0]||val('dArqN').replace(/\s+/g,' ')):val('dArq'),status:'activo',prio:2,imp:250000,...(dMode==='obra'?{ob:'4'}:dMode==='proyecto'?{py:'0'}:{}),color:EMP[val('dEmp')]||'gris',note:'',milestones:[]};
-  P.push(n);if(!q||fProj!==q.id)fProj='';fResp=fFase='';filter='activos';save(n,1);msg(dnf(n)+' añadido en '+FL[f]+to);$('#dlg').close();render();$('#c-'+CSS.escape(n.id))?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  P.push(n);if(!q||fProj!==q.id)fProj='';fEmp=fArq=fZona=fPrio=fResp=fFase='';filter='activos';save(n,1);msg(dnf(n)+' añadido en '+FL[f]+to);$('#dlg').close();render();$('#c-'+CSS.escape(n.id))?.scrollIntoView({behavior:'smooth',block:'center'});return}
  $('#dlg').close();render()});
 /* conserva el formulario abierto si la página se actualiza */
 const hot=window.claude?.hot,dVals=()=>Object.fromEntries([...$('#dBody').querySelectorAll('input,select')].map(x=>[x.id,x.value]));
