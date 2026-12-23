@@ -127,11 +127,12 @@ body[data-t]:not(.flt) .fx[data-in][data-in]{display:none!important}
 }
 </style>
 <style>
-#filt label{max-width:280px}#fEst.on{border:2px solid var(--blue)}.mo{display:none!important}#fInf{align-self:center}#fInf:empty{display:none}
+#filt{margin-bottom:10px}#fEst.on{border:2px solid var(--blue)}.mo{display:none!important}#fInf{align-self:center}#fInf:empty{display:none}
 @media all{body[data-t] .so[data-in][data-in],.so{display:none!important}.so2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}body[data-t=plano] .so2[data-in],body[data-t=tareas] .so2[data-in]{display:grid!important}.so2 label.small,.so2 label.small.mo{display:grid!important;gap:4px;white-space:normal}.so2 select{width:100%;min-width:0}body.flt[data-t] .fx[data-in]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px!important;margin:0 0 12px;background:var(--soft);border-radius:14px}.fx label{max-width:none!important;width:auto!important}#fClr,#fInf{grid-column:1/-1}#bF.on{background:var(--ink);color:var(--bg)}}
 </style>
 <style>
 .dk{display:none}.mas summary{cursor:pointer;font-size:17px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas summary::before{content:'▸';font-size:14px;transition:transform .15s}.mas[open] summary::before{transform:rotate(90deg)}
+@media(min-width:1180px){body[data-t][data-t] .fx.ctl[data-in][data-in][data-in]{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.75fr)!important}}
 /* ordenador: la misma app, con el menú a la izquierda y la ficha como panel a la derecha */
 @media(min-width:900px){
 body{padding:0 0 0 216px!important}
@@ -141,10 +142,10 @@ body{padding:0 0 0 216px!important}
 #bar{padding:14px 32px}#bar b{font-size:28px}#bF{display:none}
 .band{padding:20px 32px 28px!important}.wrap{margin:0;max-width:1320px}
 body[data-t] .fx[data-in][data-in]{display:none!important}
-body[data-t=plano] .fx.ctl[data-in][data-in][data-in],body[data-t=tareas] .fx.ctl[data-in][data-in][data-in],body[data-t=proy] .fx.ctl[data-in][data-in][data-in]{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;padding:14px!important;margin:0 0 14px;background:var(--soft);border-radius:14px;align-items:end}
+body[data-t=plano] .fx.ctl[data-in][data-in][data-in],body[data-t=tareas] .fx.ctl[data-in][data-in][data-in],body[data-t=proy] .fx.ctl[data-in][data-in][data-in]{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;padding:14px!important;margin:0 0 14px;background:var(--soft);border-radius:14px;align-items:end}
 #fClr,#fInf{grid-column:auto}body[data-t=proy]:not(.flt) #s1{display:block!important}body[data-t=proy] #s4{padding-top:0!important}
 .so2,body[data-t=plano] .so2[data-in],body[data-t=tareas] .so2[data-in]{grid-template-columns:repeat(2,240px)!important}#filt label{max-width:490px!important}.find{max-width:490px}
-#s4 .wrap{display:grid;grid-template-columns:240px 490px minmax(0,1fr);column-gap:10px;align-items:start}#s4 .wrap>*{grid-column:1/-1}#s4 .find{grid-column:1/3;max-width:none}#s4 [data-xls]{grid-column:3;justify-self:start}#s4 #filt{grid-column:1}#s4 .so2{grid-column:2;margin:0 0 14px}
+#s4 .wrap{display:grid;grid-template-columns:minmax(0,490px) 240px minmax(0,1fr);column-gap:10px;align-items:start}#s4 .wrap>*{grid-column:1/-1}#s4 .find{grid-column:1;grid-row:1;max-width:none}#s4 [data-xls]{grid-column:3;grid-row:1;justify-self:start}#s4 #filt{grid-column:2;grid-row:1;margin:0 0 14px}#s4 #filt label{display:block}#filt select{width:100%}
 .prw{grid-template-columns:14px minmax(0,1fr) 120px 190px 130px 110px;gap:14px;min-height:56px;padding:9px 10px}.prw:hover{background:var(--soft)}.dk{display:block}.prw>:last-child{text-align:right}
 #sheet{width:min(640px,100vw);margin:0 0 0 auto;border-left:1px solid var(--line)}#sheet::backdrop{background:rgba(0,0,0,.35)}#sheet .top,#sheet .in{padding-left:26px;padding-right:26px}
 #dlg{margin:auto;width:min(560px,calc(100vw - 24px));border-radius:18px}#menu{margin:auto;width:360px;border-radius:18px}
@@ -155,9 +156,7 @@ body[data-t=plano] .fx.ctl[data-in][data-in][data-in],body[data-t=tareas] .fx.ct
 <header data-in="hoy"><div><h1>Planificación de trabajos</h1><div class="small"><span id="today"></span> · Pasvaltec, según el listado del 22/12/2026</div></div>
 <div class="adds" role="group" aria-label="Añadir"><button class="pri" data-add="proyecto">+ Proyecto</button><button class="pri" data-add="obra">+ Obra</button><button class="pri" data-add="tarea">+ Tarea</button><button data-add="asignar">Asignar responsable</button><button data-cuenta>Cuenta</button></div><div class="hoy" id="hoy" role="region" aria-label="Prioridad alta"><div class="hh"><b>Lo primero</b></div><p class="empty">Cargando…</p></div></header>
 <div class="kpis" id="kpis" data-in="hoy"></div><div id="kpiList" data-in="hoy" class="kl" hidden></div><div class="vivs" id="vivs" data-in="hoy"></div>
-<div class="ctl fx" data-in="plano tareas proy"><label class="small">Proyecto<select id="fProj"></select></label><label class="small">Empresa<select id="fEmp"></select></label><label class="small">Arquitecto<select id="fArq"></select></label><label class="small">Responsable<select id="fResp"></select></label><label class="small">Fase<select id="fFase"></select></label><label class="small">Zona<select id="fZona"></select></label><label class="small">Prioridad<select id="fPrio"></select></label><button id="fClr" hidden>Quitar filtros</button><span class="small" id="fInf" role="status"></span></div>
-<div class="filters so" data-in="plano tareas" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
-<div class="so2" data-in="plano tareas"><label class="small mo">Ordenar por<select data-sortm aria-label="Ordenar por"></select></label><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
+<div class="ctl fx" data-in="plano tareas proy"><label class="small">Proyecto<select id="fProj"></select></label><label class="small">Empresa<select id="fEmp"></select></label><label class="small">Arquitecto<select id="fArq"></select></label><label class="small">Responsable<select id="fResp"></select></label><label class="small">Fase<select id="fFase"></select></label><label class="small">Zona<select id="fZona"></select></label><label class="small">Prioridad<select id="fPrio"></select></label><label class="small">Agrupar por<select id="fVer"></select></label><button id="fClr" hidden>Quitar filtros</button><span class="small" id="fInf" role="status"></span></div>
 <div class="ctl" data-in="plano"><div class="seg" role="group" aria-label="Vista del plano"><button data-v="avance" aria-pressed="true">Avance</button><button data-v="cal" aria-pressed="false">Calendario</button></div><div class="seg" id="hz" role="group" aria-label="Horizonte" hidden>
 <button data-r="4" aria-pressed="true">4 sem</button><button data-r="12">12 sem</button><button data-r="26">6 meses</button></div>
 <div class="legend" id="leg"></div></div>
@@ -244,8 +243,7 @@ label.small{display:grid;gap:4px}
 <h2>Proyectos</h2>
 <input type="search" class="find" id="fQ" placeholder="Buscar proyecto, cliente, municipio…" aria-label="Buscar proyecto">
 <button type="button" data-xls style="margin:0 0 14px">Exportar a Excel</button>
-<div id="filt"><label class="small">Mostrar<select id="fEst"></select></label></div><div class="filters so" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
-<div class="so2"><label class="small mo">Ordenar por<select data-sortm aria-label="Ordenar por"></select></label><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
+<div id="filt"><select id="fEst" aria-label="Mostrar"></select></div>
 <div id="plist"></div>
 <p class="small" id="seedNote"></p><datalist id="respList"></datalist>
 </div></section>
@@ -328,7 +326,7 @@ g('cf').addEventListener('submit',async e=>{e.preventDefault();const {error}=awa
  g('xs').addEventListener('click',async()=>{if(!F)return;if(movil()){try{await navigator.share({files:[F]});g('xls').close()}catch(x){if(x.name!=='AbortError')baja()}}else baja()});
  g('xc').addEventListener('click',()=>g('xls').close())}
 /* si hay una versión nueva publicada, la carga sola cuando nadie está escribiendo */
-{const V='23/12 20:46 0594';let last=0,busy=false;g('cv').textContent='Versión '+V;for(const x of['input','change','pointerdown'])addEventListener(x,()=>{last=Date.now()},true);
+{const V='23/12 20:54 6f7c';let last=0,busy=false;g('cv').textContent='Versión '+V;for(const x of['input','change','pointerdown'])addEventListener(x,()=>{last=Date.now()},true);
  async function mira(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(r.ok){const n=(await r.json()).v;let ya='';try{ya=sessionStorage.getItem('pasvaltec-v')||''}catch(e){}
    if(n&&n!==V&&ya!==n&&!fly.size&&Date.now()-last>4000&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){await fetch(location.pathname,{cache:'reload'});try{sessionStorage.setItem('pasvaltec-v',n)}catch(e){}location.reload()}}}catch(e){}finally{busy=false}}
  document.addEventListener('visibilitychange',mira);addEventListener('pageshow',mira);setInterval(mira,60000)}
@@ -383,6 +381,7 @@ const gEmp=p=>{const e=String(p.emp||'').trim();return e?['0'+e.toLowerCase(),e]
 const pResp=p=>prs(p)||rn((p.milestones||[]).find(m=>!m.done&&rn(m))||{});
 /* grupo de un proyecto según el orden elegido */
 const MO={manual:'Fase',resp:'Responsable',fecha:'Fecha',prio:'Prioridad',zona:'Zona',emp:'Empresa'};
+const VER=[['manual','Fase'],['emp','Empresa'],['emp+resp','Empresa y responsable'],['resp','Responsable'],['zona','Zona'],['prio','Prioridad'],['fecha','Fecha']];
 let sort2='';try{sort2=localStorage.getItem('pasvaltec-sort2')||''}catch(e){}if(!MO[sort2])sort2='';
 const s2=()=>sort2&&sort2!==sortMode?sort2:'';
 const g1=(m,q)=>m==='resp'?gResp(pResp(q)):m==='fecha'?gDate(nextD(q)):m==='prio'?gPrio(q):m==='zona'?gZona(q):m==='emp'?gEmp(q):[String(FASES.indexOf(fz(q))),FL[fz(q)]];
@@ -512,7 +511,7 @@ const stT=p=>[p.obE&&'obra: '+p.obE.toLowerCase(),p.pyE&&'proyecto: '+p.pyE].fil
 function hoy(){const el=$('#hoy');if(!el)return;const l=P.filter(p=>live(p)&&p.prio===1).filter(pOk).sort((a,b)=>(a.ord||9)-(b.ord||9)||ord(a,b));let g=[1,2,3,0].map(k=>[k,l.filter(p=>(p.ord||0)===k)]).filter(x=>x[1].length);
  el.innerHTML=`<div class="hh"><b>Lo primero</b><span class="small">prioridad alta, por orden</span><span class="cnt">${l.length}</span></div>`+(!hReady?'<p class="empty">Cargando…</p>':g.length?`<div class="og">${g.map(([k,r])=>`<div><h3>${k?'Orden '+k:'Sin orden'}</h3><ul class="hl">${r.map(p=>`<li><button type="button" class="hb" data-go="${esc(p.id)}"><i class="dot" style="background:${col(p)}"></i><span><b>${esc(p.name)}</b><span class="small">${esc(stT(p))}</span></span></button></li>`).join('')}</ul></div>`).join('')}</div>`:'<p class="empty">Nada en prioridad alta con estos filtros.</p>')}
 
-function filters(){document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortMode));document.querySelectorAll('[data-sort2]').forEach(e=>{e.innerHTML=opt([['','— (nada más)'],...Object.entries(MO).filter(([k])=>k!==sortMode)],s2());e.classList.toggle('on',!!s2())});document.querySelectorAll('[data-sortm]').forEach(e=>{e.innerHTML=opt(Object.entries(MO),sortMode)});
+function filters(){document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortMode));document.querySelectorAll('[data-sort2]').forEach(e=>{e.innerHTML=opt([['','— (nada más)'],...Object.entries(MO).filter(([k])=>k!==sortMode)],s2());e.classList.toggle('on',!!s2())});{const k=sortMode+(s2()?'+'+s2():'');$('#fVer').innerHTML=opt([...VER,...(VER.some(x=>x[0]===k)?[]:[[k,MO[sortMode]+' y '+MO[s2()].toLowerCase()]])],k)}
  const b=P.filter(pOk),EL={activos:'Activos y WIP',todos:'Todos',activo:'Solo activos',wip:'Solo WIP',parada:'Parados',cancelado:'Cancelados',terminado:'Terminados'};$('#fEst').innerHTML=opt(['activos','todos',...STAT].map(k=>[k,EL[k]+' ('+b.filter(p=>k==='todos'||(k==='activos'?live(p):p.status===k)).length+')']),filter);$('#fEst').classList.toggle('on',filter!=='activos')}
 
 function opt(list,v){return list.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('')}
@@ -579,7 +578,7 @@ $('#plist').addEventListener('focusout',()=>setTimeout(()=>{if(deferred)plist()}
 function people(){const m=new Map();for(const p of P)for(const x of [{resp:p.resp},...hl(p).map(h=>({resp:h})),...(p.milestones||[])]){const n=rn(x);if(n&&!m.has(n.toLowerCase()))m.set(n.toLowerCase(),n)}return [...m.values()].sort((a,b)=>a.localeCompare(b,'es'))}
 function topFilters(){const ppl=people();if(fProj&&!byId(fProj))fProj='';if(fResp&&fResp!==NONE&&!ppl.some(n=>n.toLowerCase()===fResp.toLowerCase()))fResp='';
  const az=(a,b)=>dn(a).localeCompare(dn(b),'es',{numeric:true}),ps=P.filter(p=>!par(p)).sort((a,b)=>isPer(b)-isPer(a)||az(a,b)).flatMap(p=>[p,...kids(p).sort(az)]);
- $('#fProj').innerHTML='<option value="">Todos los proyectos</option>'+ps.map(p=>{const k=kids(p).length;return `<option value="${esc(p.id)}"${p.id===fProj?' selected':''}>${par(p)?'\u00a0\u00a0\u00a0↳ ':''}${esc(dn(p))}${k?` (+${k} subproyecto${k>1?'s':''})`:''}</option>`}).join('');
+ $('#fProj').innerHTML='<option value="">Todos</option>'+ps.map(p=>{const k=kids(p).length;return `<option value="${esc(p.id)}"${p.id===fProj?' selected':''}>${par(p)?'\u00a0\u00a0\u00a0↳ ':''}${esc(dn(p))}${k?` (+${k} subproyecto${k>1?'s':''})`:''}</option>`}).join('');
  $('#fResp').innerHTML='<option value="">Todos</option>'+ppl.map(n=>`<option value="${esc(n)}"${n.toLowerCase()===fResp.toLowerCase()?' selected':''}>${esc(n)}</option>`).join('')+`<option value="${NONE}"${fResp===NONE?' selected':''}>Sin asignar</option>`;
  $('#fFase').innerHTML='<option value="">Todas</option>'+FASES.map(f=>`<option value="${f}"${f===fFase?' selected':''}>${FL[f]}</option>`).join('');$('#fFase').classList.toggle('on',!!fFase);
  const uq=k=>[...new Set(P.map(p=>p[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));if(fEmp&&!uq('emp').includes(fEmp))fEmp='';if(fArq&&fArq!==NONE&&!uq('arq').includes(fArq))fArq='';
@@ -635,6 +634,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,g.st');if
 $('#fProj').addEventListener('change',e=>{fProj=e.target.value;render()});
 $('#fResp').addEventListener('change',e=>{fResp=e.target.value;render()});
 $('#fFase').addEventListener('change',e=>{fFase=e.target.value;render()});
+$('#fVer').addEventListener('change',e=>{const [a,b='']=e.target.value.split('+');sort2=b;try{localStorage.setItem('pasvaltec-sort2',b)}catch(x){}setSort(a);render()});
 $('#fZona').addEventListener('change',e=>{fZona=e.target.value;render()});
 $('#fPrio').addEventListener('change',e=>{fPrio=e.target.value;render()});
 $('#fEst').addEventListener('change',e=>{filter=e.target.value;filters();plist()});
