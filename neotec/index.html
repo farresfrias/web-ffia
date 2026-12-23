@@ -14,6 +14,10 @@
 body.ro .adds [data-add],body.ro #bAdd,body.ro .danger,body.ro [data-next],body.ro .qa,body.ro .x[data-del],body.ro [data-addt],body.ro [data-addm],body.ro [data-adddec],body.ro [data-addsub],body.ro [data-up],body.ro [data-dn]{display:none!important}
 body.ro :is([data-mk],[data-k],.qd,.list .chk,[data-tog]){pointer-events:none}
 @media(max-width:700px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}}#aiSec{display:none!important}
+#ins{display:none}.inb{width:100%;min-height:52px;border-radius:14px}
+@media(max-width:700px){body.puede[data-t=hoy] #ins{display:flex;gap:10px;align-items:center;margin:12px 16px 0;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:16px}#ins img{width:44px;height:44px;border-radius:10px;flex:none}#ins .inb{flex:1}#ins .x{flex:none;border-color:transparent}}
+body:not(.puede) [data-ins]{display:none!important}
+#guia{width:min(440px,calc(100vw - 24px));border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:22px}#guia::backdrop{background:rgba(0,0,0,.5)}#guia h2{margin:0 0 4px}#guia ol{padding-left:24px;margin:14px 0 18px;display:grid;gap:14px}#guia svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:#0a5cff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#guia .bt{display:grid;gap:10px}
 </style>
 <style>
 /* VOICE: sereno y operativo, como el plano de una red de metro en la pared del estudio.
@@ -222,8 +226,10 @@ label.small{display:grid;gap:4px}
 <dialog id="sheet" aria-label="Ficha del proyecto"></dialog>
 <dialog id="menu" aria-label="Añadir"><div><button class="pri" data-add="tarea">+ Tarea</button><button class="pri" data-add="obra">+ Obra</button><button class="pri" data-add="proyecto">+ Proyecto</button><button data-add="asignar">Asignar responsable</button><button id="mNo">Cancelar</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dTit"><form id="dForm" novalidate><h2 id="dTit"></h2><div id="dBody" style="display:grid;gap:12px"></div><p id="dErr" role="alert"></p><div class="end"><button type="button" id="dNo">Cancelar</button><button class="pri" id="dOk">Guardar</button></div></form></dialog>
-<div id="login" hidden><form id="lf"><h1>Planificación NEOTEC</h1><label class="small">Correo<input id="le" type="email" autocomplete="username" autocapitalize="none" required></label><label class="small">Contraseña<input id="lp" type="password" autocomplete="current-password" required></label><p class="er" id="lx" role="alert"></p><button class="pri" id="lb">Entrar</button><p class="small" style="margin:0">Si no tienes acceso o has olvidado la contraseña, pídeselo al administrador.</p><a href="../#neotec" style="color:inherit;font-size:15px;padding:10px 0">← Volver a la web</a></form></div>
-<dialog id="cuenta" aria-label="Cuenta"><div class="in2"><div><h2>Cuenta</h2><div class="small" id="cq"></div></div><div id="cm"></div><form id="cf"><input type="email" id="cu" autocomplete="username" hidden><label class="small">Nueva contraseña (mínimo 10 caracteres)<input id="cp" type="password" autocomplete="new-password" minlength="10" required></label><p class="er" id="cx" role="status"></p><button>Cambiar contraseña</button></form><button type="button" id="co">Salir de la sesión</button><button type="button" class="pri" id="cc">Cerrar</button></div></dialog>
+<div id="login" hidden><form id="lf"><h1>Planificación NEOTEC</h1><label class="small">Correo<input id="le" type="email" autocomplete="username" autocapitalize="none" required></label><label class="small">Contraseña<input id="lp" type="password" autocomplete="current-password" required></label><p class="er" id="lx" role="alert"></p><button class="pri" id="lb">Entrar</button><p class="small" style="margin:0">Si no tienes acceso o has olvidado la contraseña, pídeselo al administrador.</p><button type="button" data-ins>Instalar en el móvil</button><a href="../#neotec" style="color:inherit;font-size:15px;padding:10px 0">← Volver a la web</a></form></div>
+<dialog id="cuenta" aria-label="Cuenta"><div class="in2"><div><h2>Cuenta</h2><div class="small" id="cq"></div></div><div id="cm"></div><form id="cf"><input type="email" id="cu" autocomplete="username" hidden><label class="small">Nueva contraseña (mínimo 10 caracteres)<input id="cp" type="password" autocomplete="new-password" minlength="10" required></label><p class="er" id="cx" role="status"></p><button>Cambiar contraseña</button></form><button type="button" data-ins>Instalar en el móvil</button><button type="button" id="co">Salir de la sesión</button><button type="button" class="pri" id="cc">Cerrar</button></div></dialog>
+<div id="ins"><img src="icono-192.png" alt=""><button type="button" class="pri inb" data-ins>Instalar en el móvil</button><button type="button" class="x" id="insx" aria-label="Ocultar este botón">×</button></div>
+<dialog id="guia" aria-labelledby="gt"><h2 id="gt">Poner NEOTEC en tu móvil</h2><div class="small" id="gs"></div><ol id="gl"></ol><p class="small" id="gn"></p><div class="bt"><button type="button" id="gc">Copiar el enlace</button><button type="button" class="pri" id="gx">Entendido</button></div></dialog>
 <script src="supabase.js"></script>
 <script>
 {
@@ -259,6 +265,20 @@ async function cuenta(){g('cq').textContent=me+' · '+RL[rol];g('cu').value=me;g
 document.addEventListener('click',e=>{if(e.target.closest('[data-cuenta]')&&me)cuenta()});
 g('cc').addEventListener('click',()=>g('cuenta').close());g('co').addEventListener('click',()=>sb.auth.signOut({scope:'local'}));
 g('cf').addEventListener('submit',async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:g('cp').value});g('cx').textContent=error?'No se ha podido cambiar: '+error.message:'Contraseña cambiada.';if(!error)g('cp').value=''});
+/* instalar: en Android el navegador lo hace solo; en iPhone Apple obliga a hacerlo desde Compartir */
+{const b=document.body,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),movil=ios||/Android/.test(ua),puesta=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;let ev=null,off=false;
+ g('bar').after(g('ins'));try{off=localStorage.getItem('pasvaltec-ins')==='no'}catch(e){}
+ g('insx').addEventListener('click',()=>{g('ins').remove();try{localStorage.setItem('pasvaltec-ins','no')}catch(e){}});if(off)g('ins').remove();
+ b.classList.toggle('puede',movil&&!puesta());
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!puesta())b.classList.add('puede')});addEventListener('appinstalled',()=>{ev=null;b.classList.remove('puede')});
+ const sh='<svg viewBox="0 0 24 24" aria-label="icono de compartir"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',safari=ios&&/Safari\//.test(ua)&&/Version\//.test(ua);
+ async function instalar(){if(ev){const e=ev;ev=null;e.prompt();const r=await e.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')b.classList.remove('puede');return}
+  g('gs').textContent=ios?'En el iPhone se hace desde el botón Compartir. Solo hay que hacerlo una vez.':'Se hace desde el menú del navegador. Solo hay que hacerlo una vez.';
+  g('gl').innerHTML=(ios?[...(safari?[]:['Abre esta página en <b>Safari</b>: copia el enlace de abajo y pégalo allí.']),'Pulsa <b>Compartir</b> '+sh+'. Si no lo ves, pulsa antes los tres puntos <b>···</b>.','Baja y pulsa <b>Añadir a pantalla de inicio</b>.','Pulsa <b>Añadir</b>, arriba a la derecha.']:['Abre el menú del navegador, los tres puntos <b>⋮</b>.','Pulsa <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.','Confirma con <b>Instalar</b>.']).map(x=>'<li>'+x+'</li>').join('');
+  g('gn').textContent=ios?'La primera vez que la abras desde el icono te pedirá otra vez el correo y la contraseña.':'';g('gc').textContent='Copiar el enlace';g('guia').showModal()}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-ins]'))instalar()});
+ g('gx').addEventListener('click',()=>g('guia').close());
+ g('gc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);g('gc').textContent='Enlace copiado'}catch(e){g('gc').textContent=location.host+location.pathname}})}
 sb.auth.getSession().then(({data})=>data.session?enter(data.session.user):show());
 }
 </script>
