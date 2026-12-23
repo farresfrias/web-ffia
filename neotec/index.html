@@ -281,11 +281,13 @@ const col=p=>COLORS[p.color]||COLORS.gris;
 $('#today').textContent='Hoy, '+new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(today);
 
 const openG=new Set(),seenG=new Set();let P=[],range=4,filter='activos',open=null,store=null,fProj='',fResp='',fFase='';const NONE='__none',isPer=()=>false,T0=ds(today);let fEmp='',fArq='',hReady=false,view='avance';const eOk=p=>(!fEmp||(p.emp||'')===fEmp)&&(!fArq||(fArq===NONE?!p.arq:p.arq===fArq));
-const rn=m=>(m.resp||'').trim();const isMe=()=>false;
+/* «joan» y «Joan» son la misma persona */
+const per=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/(^|[\s-])(\p{Ll})/gu,(_,a,b)=>a+b.toUpperCase());
+const rn=m=>per(m.resp);const isMe=()=>false;
 const rc=(m,p)=>{const n=rn(m);return n?(isMe(n)?'#e6261f':'#0a5cff'):col(p)};
 const chip=n=>n?`<span class="resp${isMe(n)?' me':''}">${esc(n)}</span>`:'';
 const mOk=m=>!fResp||(fResp===NONE?!rn(m):rn(m).toLowerCase()===fResp.toLowerCase());
-const prs=p=>(p.resp||'').trim();const hl=p=>String(p.help||'').split(',').map(x=>x.trim()).filter(Boolean);
+const prs=p=>per(p.resp);const hl=p=>String(p.help||'').split(',').map(per).filter(Boolean);
 const rOk=n=>fResp===NONE?!n:n.toLowerCase()===fResp.toLowerCase();
 const pOk=p=>inP(p)&&eOk(p)&&(!fFase||fz(p)===fFase)&&(!fResp||(prs(p)&&rOk(prs(p)))||(fResp!==NONE&&hl(p).some(rOk))||(p.milestones||[]).some(mOk));const timers={},queue={};
 
