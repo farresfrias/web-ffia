@@ -124,7 +124,7 @@ body[data-t]:not(.flt) .fx[data-in][data-in]{display:none!important}
 <div class="adds" role="group" aria-label="Añadir"><button class="pri" data-add="proyecto">+ Proyecto</button><button class="pri" data-add="obra">+ Obra</button><button class="pri" data-add="tarea">+ Tarea</button><button data-add="asignar">Asignar responsable</button><button data-cuenta>Cuenta</button></div><div class="hoy" id="hoy" role="region" aria-label="Prioridad alta"><div class="hh"><b>Lo primero</b></div><p class="empty">Cargando…</p></div></header>
 <div class="kpis" id="kpis" data-in="hoy"></div><div id="kpiList" data-in="hoy" class="kl" hidden></div><div class="vivs" id="vivs" data-in="hoy"></div>
 <div class="ctl fx" data-in="plano tareas proy"><label class="small">Proyecto<select id="fProj"></select></label><label class="small">Empresa<select id="fEmp"></select></label><label class="small">Arquitecto<select id="fArq"></select></label><label class="small">Responsable<select id="fResp"></select></label><label class="small">Fase<select id="fFase"></select></label><button id="fClr" hidden>Quitar filtros</button></div>
-<div class="filters so" data-in="plano tareas" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button></div>
+<div class="filters so" data-in="plano tareas" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
 <div class="ctl" data-in="plano"><div class="seg" role="group" aria-label="Vista del plano"><button data-v="avance" aria-pressed="true">Avance</button><button data-v="cal" aria-pressed="false">Calendario</button></div><div class="seg" id="hz" role="group" aria-label="Horizonte" hidden>
 <button data-r="4" aria-pressed="true">4 sem</button><button data-r="12">12 sem</button><button data-r="26">6 meses</button></div>
 <div class="legend" id="leg"></div></div>
@@ -210,7 +210,7 @@ label.small{display:grid;gap:4px}
 <section class="band" id="s4" data-in="proy"><div class="wrap">
 <h2>Proyectos</h2>
 <input type="search" class="find" id="fQ" placeholder="Buscar proyecto, cliente, municipio…" aria-label="Buscar proyecto">
-<div class="filters" id="filt"></div><div class="filters so" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button></div>
+<div class="filters" id="filt"></div><div class="filters so" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
 <div id="plist"></div>
 <p class="small" id="seedNote"></p><datalist id="respList"></datalist>
 </div></section>
@@ -291,7 +291,7 @@ const FASES=['obra','arranque','proyecto','cartera','wip'],FL={obra:'En obra',ar
 let rev=0,IX=null;const ix=()=>{if(!IX||IX.P!==P||IX.n!==P.length||IX.rev!==rev){const by=new Map(P.map(p=>[p.id,p])),pa=new Map(),ch=new Map();for(const p of P){const q=p.parent&&p.parent!==p.id?by.get(p.parent):null;if(q&&!q.parent){pa.set(p,q);if(!ch.has(q))ch.set(q,[]);ch.get(q).push(p)}}IX={P,n:P.length,rev,pa,ch}}return IX};
 const par=p=>ix().pa.get(p)||null,kids=p=>(ix().ch.get(p)||[]).slice();
 const fz=p=>{const q=par(p),f=q?q.fase:p.fase;return FASES.includes(f)?f:'proyecto'};const dnf=p=>{const q=par(p);return (q?dn(q)+' › ':'')+dn(p)};const inP=p=>!fProj||p.id===fProj||par(p)?.id===fProj;
-let sortMode='manual';try{sortMode=localStorage.getItem('pasvaltec-sort')||'manual';if(!['manual','resp','fecha','prio','zona'].includes(sortMode))sortMode='manual'}catch(e){}
+let sortMode='manual';try{sortMode=localStorage.getItem('pasvaltec-sort')||'manual';if(!['manual','resp','fecha','prio','zona','emp'].includes(sortMode))sortMode='manual'}catch(e){}
 const ZP={N:'Navarra',GI:'País Vasco',CA:'Cantabria',ZAR:'Aragón',TE:'Aragón',HUES:'Aragón',AR:'Aragón',SO:'Castilla y León (Soria)',VA:'Comunitat Valenciana',AL:'Comunitat Valenciana',TOL:'Castilla-La Mancha (Toledo)',MAD:'Madrid',CAD:'Andalucía',MAL:'Andalucía',FORM:'Baleares',AN:'Andorra'},ZN=[...new Set([...Object.values(ZP),'Cataluña','Galicia','La Rioja','Melilla','Internacional'])].sort((a,b)=>a.localeCompare(b,'es'));
 const zn=p=>p.zona||(p.prov==='GI'&&p.mun==='GIRONA'?'Cataluña':ZP[p.prov])||'';
 const fMes=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}),cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -299,9 +299,10 @@ const gDate=d=>!d||d>'9998'?['9','Sin fecha']:d<T0?['0','Vencido']:[d.slice(0,7)
 const gResp=n=>n?['0'+n.toLowerCase(),n]:['1','Sin asignar'];
 const gPrio=p=>(p.prio||2)===1?(p.ord?['1'+p.ord,'Prioridad alta · orden '+p.ord]:['19','Prioridad alta · sin orden']):p.prio===3?['3','Prioridad baja']:['2','Prioridad normal'];
 const gZona=p=>zn(p)?['0'+zn(p).normalize('NFD'),zn(p)]:['1','Varias zonas o sin anotar'];
+const gEmp=p=>{const e=String(p.emp||'').trim();return e?['0'+e.toLowerCase(),e]:['1','Sin empresa anotada']};
 const pResp=p=>prs(p)||rn((p.milestones||[]).find(m=>!m.done&&rn(m))||{});
 /* grupo de un proyecto según el orden elegido */
-const grp=p=>{const q=par(p)||p;return sortMode==='resp'?gResp(pResp(q)):sortMode==='fecha'?gDate(nextD(q)):sortMode==='prio'?gPrio(q):sortMode==='zona'?gZona(q):[String(FASES.indexOf(fz(q))),FL[fz(q)]]};
+const grp=p=>{const q=par(p)||p;return sortMode==='resp'?gResp(pResp(q)):sortMode==='fecha'?gDate(nextD(q)):sortMode==='prio'?gPrio(q):sortMode==='zona'?gZona(q):sortMode==='emp'?gEmp(q):[String(FASES.indexOf(fz(q))),FL[fz(q)]]};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const nextD=p=>[p,...kids(p)].flatMap(q=>(q.milestones||[]).filter(m=>!m.done&&m.date).map(m=>m.date)).sort()[0]||'9999-99-99';
 const ordM=(a,b)=>FASES.indexOf(fz(a))-FASES.indexOf(fz(b))||(a.order??1e9)-(b.order??1e9)||(a.prio||2)-(b.prio||2)||a.name.localeCompare(b.name,'es');
@@ -345,8 +346,8 @@ function li(x,showChk,go){const d=pd(x.m.date);const n=d?days(d):null;
  return `<li class="${x.m.kind==='decision'?'':''}">${when}<span class="what"><b>${go?`<button type="button" class="lk" data-go="${esc(x.p.id)}" title="Abrir el proyecto"><i class="dot" style="background:${rc(x.m,x.p)}"></i>${esc(x.m.title)}</button>`:`<i class="dot" style="background:${rc(x.m,x.p)}"></i>${esc(x.m.title)}`}</b>${chip(rn(x.m))}${x.m.tent?'<span class="tent">sin confirmar</span>':''}<span class="small">${sub}</span></span>${showChk?`<input type="checkbox" class="chk" aria-label="Marcar como hecho" data-p="${esc(x.p.id)}" data-m="${esc(x.m.id)}">`:''}</li>`}
 
 function lists(){const ms=allMs().filter(x=>!x.m.done&&live(x.p));
- const g=new Map(),gk=n=>{const k=n?n.toLowerCase():NONE;if(!g.has(k))g.set(k,{n,k,l:[],pp:[],hp:[]});return g.get(k)};if(sortMode==='fecha'||sortMode==='prio'||sortMode==='zona'){const h=new Map();for(const x of ms){const [k,l]=sortMode==='fecha'?gDate(x.m.date):grp(x.p);if(!h.has(k))h.set(k,{k:sortMode+k,l,x:[]});h.get(k).x.push(x)}
-  $('#upH').textContent='Agrupadas por '+{fecha:'fecha',prio:'prioridad',zona:'zona'}[sortMode]+': pulsa un grupo para desplegarlo.';
+ const g=new Map(),gk=n=>{const k=n?n.toLowerCase():NONE;if(!g.has(k))g.set(k,{n,k,l:[],pp:[],hp:[]});return g.get(k)};if(sortMode==='fecha'||sortMode==='prio'||sortMode==='zona'||sortMode==='emp'){const h=new Map();for(const x of ms){const [k,l]=sortMode==='fecha'?gDate(x.m.date):grp(x.p);if(!h.has(k))h.set(k,{k:sortMode+k,l,x:[]});h.get(k).x.push(x)}
+  $('#upH').textContent='Agrupadas por '+{fecha:'fecha',prio:'prioridad',zona:'zona',emp:'empresa'}[sortMode]+': pulsa un grupo para desplegarlo.';
   $('#up').innerHTML=[...h].sort((a,b)=>cmp(a[0],b[0])).map(([,G])=>`<details class="rg" data-g="${esc(G.k)}"${openG.has(G.k)?' open':''}><summary><b>${esc(G.l)}</b><span class="cnt">${G.x.length}</span></summary><ul class="list">${G.x.sort((a,b)=>cmp(a.m.date||'9',b.m.date||'9')||ord(a.p,b.p)).map(x=>li(x,true)).join('')}</ul></details>`).join('')||'<p class="empty">No hay tareas pendientes.</p>';decs(ms);return}
  $('#upH').textContent='Por responsable: pulsa un nombre para desplegar sus tareas, por fecha y luego las que no tienen fecha.';for(const x of ms)gk(rn(x.m)).l.push(x);
  for(const p of P.filter(live).filter(pOk)){if(isPer(p))continue;const n=prs(p);if(n&&(!fResp||rOk(n))&&!ms.some(x=>x.p===p))gk(n).pp.push(p);for(const h of hl(p))if(!fResp||(fResp!==NONE&&rOk(h)))gk(h).hp.push(p)}
