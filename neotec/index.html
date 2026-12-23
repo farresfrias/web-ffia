@@ -17,7 +17,7 @@ body.ro :is([data-mk],[data-k],.qd,.list .chk,[data-tog]){pointer-events:none}
 #ins{display:none}.inb{width:100%;min-height:52px;border-radius:14px}
 @media(max-width:700px){body.puede[data-t=hoy] #ins{display:flex;gap:10px;align-items:center;margin:12px 16px 0;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:16px}#ins img{width:44px;height:44px;border-radius:10px;flex:none}#ins .inb{flex:1}#ins .x{flex:none;border-color:transparent}}
 body:not(.puede) [data-ins]{display:none!important}
-#guia{width:min(440px,calc(100vw - 24px));border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:22px}#guia::backdrop{background:rgba(0,0,0,.5)}#guia h2{margin:0 0 4px}#guia ol{padding-left:24px;margin:14px 0 18px;display:grid;gap:14px}#guia svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:#0a5cff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#guia .bt{display:grid;gap:10px}
+#xls,#guia{width:min(440px,calc(100vw - 24px));border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:22px}#xls::backdrop,#guia::backdrop{background:rgba(0,0,0,.5)}#xls h2,#guia h2{margin:0 0 4px}#guia ol{padding-left:24px;margin:14px 0 18px;display:grid;gap:14px}#guia svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:#0a5cff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#xls .bt,#guia .bt{display:grid;gap:10px}
 </style>
 <style>
 /* VOICE: sereno y operativo, como el plano de una red de metro en la pared del estudio.
@@ -218,6 +218,7 @@ label.small{display:grid;gap:4px}
 <section class="band" id="s4" data-in="proy"><div class="wrap">
 <h2>Proyectos</h2>
 <input type="search" class="find" id="fQ" placeholder="Buscar proyecto, cliente, municipio…" aria-label="Buscar proyecto">
+<button type="button" data-xls style="margin:0 0 14px">Exportar a Excel</button>
 <div class="filters" id="filt"></div><div class="filters so" role="group" aria-label="Ordenar por"><span class="small">Ordenar por</span><button data-sort="manual">Fase</button><button data-sort="resp">Responsable</button><button data-sort="fecha">Fecha</button><button data-sort="prio">Prioridad</button><button data-sort="zona">Zona</button><button data-sort="emp">Empresa</button></div>
 <div class="so2"><label class="small">y dentro, por <select data-sort2 aria-label="Segundo orden"></select></label></div>
 <div id="plist"></div>
@@ -229,10 +230,11 @@ label.small{display:grid;gap:4px}
 <dialog id="menu" aria-label="Añadir"><div><button class="pri" data-add="tarea">+ Tarea</button><button class="pri" data-add="obra">+ Obra</button><button class="pri" data-add="proyecto">+ Proyecto</button><button data-add="asignar">Asignar responsable</button><button id="mNo">Cancelar</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dTit"><form id="dForm" novalidate><h2 id="dTit"></h2><div id="dBody" style="display:grid;gap:12px"></div><p id="dErr" role="alert"></p><div class="end"><button type="button" id="dNo">Cancelar</button><button class="pri" id="dOk">Guardar</button></div></form></dialog>
 <div id="login" hidden><form id="lf"><h1>Planificación NEOTEC</h1><label class="small">Correo<input id="le" type="email" autocomplete="username" autocapitalize="none" required></label><label class="small">Contraseña<input id="lp" type="password" autocomplete="current-password" required></label><p class="er" id="lx" role="alert"></p><button class="pri" id="lb">Entrar</button><p class="small" style="margin:0">Si no tienes acceso o has olvidado la contraseña, pídeselo al administrador.</p><button type="button" data-ins>Instalar en el móvil</button><a href="../#neotec" style="color:inherit;font-size:15px;padding:10px 0">← Volver a la web</a></form></div>
-<dialog id="cuenta" aria-label="Cuenta"><div class="in2"><div><h2>Cuenta</h2><div class="small" id="cq"></div></div><div id="cm"></div><form id="cf"><input type="email" id="cu" autocomplete="username" hidden><label class="small">Nueva contraseña (mínimo 10 caracteres)<input id="cp" type="password" autocomplete="new-password" minlength="10" required></label><p class="er" id="cx" role="status"></p><button>Cambiar contraseña</button></form><button type="button" data-ins>Instalar en el móvil</button><button type="button" id="co">Salir de la sesión</button><button type="button" class="pri" id="cc">Cerrar</button><div class="small" id="cv"></div></div></dialog>
+<dialog id="cuenta" aria-label="Cuenta"><div class="in2"><div><h2>Cuenta</h2><div class="small" id="cq"></div></div><div id="cm"></div><form id="cf"><input type="email" id="cu" autocomplete="username" hidden><label class="small">Nueva contraseña (mínimo 10 caracteres)<input id="cp" type="password" autocomplete="new-password" minlength="10" required></label><p class="er" id="cx" role="status"></p><button>Cambiar contraseña</button></form><button type="button" data-xls>Exportar a Excel</button><button type="button" data-ins>Instalar en el móvil</button><button type="button" id="co">Salir de la sesión</button><button type="button" class="pri" id="cc">Cerrar</button><div class="small" id="cv"></div></div></dialog>
 <div id="ins"><img src="icono-192.png" alt=""><button type="button" class="pri inb" data-ins>Instalar en el móvil</button><button type="button" class="x" id="insx" aria-label="Ocultar este botón">×</button></div>
 <dialog id="guia" aria-labelledby="gt"><h2 id="gt">Poner NEOTEC en tu móvil</h2><div class="small" id="gs"></div><ol id="gl"></ol><p class="small" id="gn"></p><div class="bt"><button type="button" id="gc">Copiar el enlace</button><button type="button" class="pri" id="gx">Entendido</button></div></dialog>
-<script src="supabase.js"></script>
+<dialog id="xls" aria-labelledby="xt"><h2 id="xt">Exportar a Excel</h2><p id="xm" role="status"></p><div class="bt"><button type="button" class="pri" id="xs" hidden>Guardar o compartir</button><button type="button" id="xc">Cerrar</button></div></dialog>
+<script src="supabase.js"></script><script src="exportar.js?1340119d"></script>
 <script>
 {
 /* acceso y datos en Supabase. La clave es pública: lo que cada uno puede ver o cambiar lo deciden los permisos de la base de datos */
@@ -281,8 +283,15 @@ g('cf').addEventListener('submit',async e=>{e.preventDefault();const {error}=awa
  document.addEventListener('click',e=>{if(e.target.closest('[data-ins]'))instalar()});
  g('gx').addEventListener('click',()=>g('guia').close());
  g('gc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);g('gc').textContent='Enlace copiado'}catch(e){g('gc').textContent=location.host+location.pathname}})}
+/* Excel: en el ordenador se descarga; en el móvil se abre el menú de guardar o compartir */
+{let F=null;const baja=()=>{const a=document.createElement('a'),u=URL.createObjectURL(F);a.href=u;a.download=F.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)},movil=()=>matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[F]});
+ document.addEventListener('click',async e=>{if(!e.target.closest('[data-xls]')||!window.planDatos)return;const m=g('xm');g('xs').hidden=true;m.textContent='Preparando el Excel…';g('xls').showModal();
+  try{const d=planDatos();if(!d.P.length)throw new Error('los datos aún se están cargando');F=await crearExcel(d);m.textContent='Listo: '+d.P.length+' proyectos, con fecha de hoy.';g('xs').textContent=movil()?'Guardar o compartir':'Descargar otra vez';g('xs').hidden=false;if(!movil())baja()}
+  catch(x){m.textContent='No se ha podido crear el Excel: '+x.message+'. Prueba otra vez.'}});
+ g('xs').addEventListener('click',async()=>{if(!F)return;if(movil()){try{await navigator.share({files:[F]});g('xls').close()}catch(x){if(x.name!=='AbortError')baja()}}else baja()});
+ g('xc').addEventListener('click',()=>g('xls').close())}
 /* si hay una versión nueva publicada, la carga sola cuando nadie está escribiendo */
-{const V='23/12 08:27 ca7d';let last=0,busy=false;g('cv').textContent='Versión '+V;for(const x of['input','change','pointerdown'])addEventListener(x,()=>{last=Date.now()},true);
+{const V='23/12 08:52 ef2d';let last=0,busy=false;g('cv').textContent='Versión '+V;for(const x of['input','change','pointerdown'])addEventListener(x,()=>{last=Date.now()},true);
  async function mira(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(r.ok){const n=(await r.json()).v;let ya='';try{ya=sessionStorage.getItem('pasvaltec-v')||''}catch(e){}
    if(n&&n!==V&&ya!==n&&!fly.size&&Date.now()-last>4000&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){await fetch(location.pathname,{cache:'reload'});try{sessionStorage.setItem('pasvaltec-v',n)}catch(e){}location.reload()}}}catch(e){}finally{busy=false}}
  document.addEventListener('visibilitychange',mira);addEventListener('pageshow',mira);setInterval(mira,60000)}
@@ -673,6 +682,7 @@ $('#askF').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value)})
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();ask($('#q').value)}});
 
 {let k='hoy';try{k=localStorage.getItem('pasvaltec-tab')||'hoy'}catch(e){}tab(k)}
+window.planDatos=()=>({P,zona:zn});
 render();
 }
 </script>
