@@ -837,13 +837,14 @@ const NM={"residencial":{"n":28,"mb":4.7,"p":[[1600,901,419],[1600,901,419],[160
 const ntr=o=>o[L]||o.es;
 let nd=null,di=0;
 const npg=(s,i)=>'neotec/'+s+'-'+String(i+1).padStart(2,'0');
-const NOB=18;let oi=0;
-const ostage=()=>{$('#n-stage').innerHTML=`<img src="neotec/obra-${String(oi+1).padStart(2,'0')}.jpg" alt="NEOTEC · ${esc(t('nt.obra'))} · ${esc(t('g.n')(oi+1,NOB))}" width="1200" height="1600" loading="lazy" decoding="async">`;
+/* En obra: nº de foto, por fase de obra; de la 19 en adelante, ancho, alto y posición en la tira obra-t2 */
+const OB=[[19,1200,1600,0,165],[20,1200,1600,169,165],...Array.from({length:18},(_,i)=>[i+1]),[22,1600,1200,507,293],[21,1200,1600,338,165]],NOB=OB.length;let oi=0;
+const ostage=()=>{const o=OB[oi];$('#n-stage').innerHTML=`<img src="neotec/obra-${String(o[0]).padStart(2,'0')}.jpg" alt="NEOTEC · ${esc(t('nt.obra'))} · ${esc(t('g.n')(oi+1,NOB))}" width="${o[1]||1200}" height="${o[2]||1600}" loading="lazy" decoding="async">`;
  $('#n-count').textContent=(oi+1)+' / '+NOB;
  $('#n-thumbs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===oi)))};
 const ogo=d=>{oi=(oi+d+NOB)%NOB;ostage();const b=$('#n-thumbs').children[oi],c=$('#n-thumbs');if(b)c.scrollTo({left:b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:rm?'auto':'smooth'})};
 const renderNeo=()=>{
- $('#n-thumbs').innerHTML=Array.from({length:NOB},(_,i)=>`<button data-i="${i}" aria-label="${esc(t('g.n')(i+1,NOB))}"><i style="--x:${i*169};--w:165;background-image:url(neotec/obra-t.jpg)"></i></button>`).join('');ostage();
+ $('#n-thumbs').innerHTML=OB.map((o,i)=>`<button data-i="${i}" aria-label="${esc(t('g.n')(i+1,NOB))}"><i style="--x:${o[3]??(o[0]-1)*169};--w:${o[4]||165};background-image:url(neotec/obra-t${o[1]?'2':''}.jpg)"></i></button>`).join('');ostage();
  $('#n-pts').innerHTML=['ef','co','ca','so'].map(k=>`<div><b>${esc(t('nt.p.'+k))}</b><span>${esc(t('nt.p.'+k+'.d'))}</span></div>`).join('');
  $('#n-docs').innerHTML=NEO.map(d=>{const m=NM[d.s],p=m.p[0];return `<a class="nd" href="#neotec/${d.s}"><figure><img src="${npg(d.s,0)}.jpg" alt="" width="${p[0]}" height="${p[1]}" loading="lazy" decoding="async"></figure><h3>${esc(ntr(d.t))}</h3><p>${esc(t('nt.pp')(m.n))}</p></a>`}).join('');
  $('#n-note').textContent=t('nt.lang');
