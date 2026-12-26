@@ -253,9 +253,8 @@ i.ffia{font-style:italic;font-weight:700}
 .nw figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--box)}
 .nw figure a{display:block;height:100%}
 .nwg{display:flex;gap:8px;margin-top:8px}.nwg span{display:block;overflow:hidden;background:var(--box)}
-.nw img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.04);transition:filter .5s ease}
+.nw img{width:100%;height:100%;object-fit:cover;display:block}
 .nw img.fit{object-fit:contain}
-.nw article:hover img{filter:none}
 .nw time{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 .nw h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:4px 0 12px}
 .nw p{margin:0;color:var(--soft)}
@@ -697,7 +696,7 @@ en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'In
 };
 /* News: la más reciente primero. d = año-mes; h = apartado al que enlaza (opcional); g = más fotos (opcional); im = foto */
 const NEWS=[
-{d:'2026-12',im:{f:'img/news-147-madrid-1.jpg',w:1672,h:941},g:[{f:'img/news-147-madrid-2.jpg',w:1672,h:941},{f:'img/news-147-madrid-3.jpg',w:417,h:906}],
+{d:'2026-12',im:{f:'img/news-147-madrid-1.jpg',w:1672,h:941},g:[{f:'img/news-147-madrid-2.jpg',w:1672,h:941},{f:'img/news-147-madrid-aerea.jpg',w:300,h:690}],
  t:{es:'WIP · 147 viviendas industrializadas en Madrid',ca:'WIP · 147 habitatges industrialitzats a Madrid',en:'WIP · 147 industrialised homes in Madrid'},
  x:{es:'Viviendas adosadas de dos plantas, con aparcamiento cubierto en la entrada y una zona común con jardín y piscina.',ca:"Habitatges adossats de dues plantes, amb aparcament cobert a l'entrada i una zona comuna amb jardí i piscina.",en:'Two-storey terraced homes, with covered parking at the entrance and a shared garden with a pool.'}},
 {d:'2026-12',h:'neotec',im:{f:'neotec/residencial-01.jpg',w:1600,h:901,fit:1},
