@@ -252,6 +252,7 @@ i.ffia{font-style:italic;font-weight:700}
 @media(min-width:760px){.nw article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .nw figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--box)}
 .nw figure a{display:block;height:100%}
+.nwg{display:flex;gap:8px;margin-top:8px}.nwg span{display:block;overflow:hidden;background:var(--box)}
 .nw img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.04);transition:filter .5s ease}
 .nw img.fit{object-fit:contain}
 .nw article:hover img{filter:none}
@@ -694,8 +695,11 @@ en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'In
  'ct.label':'Contact','ct.lead':'Tell us about your project.','ct.mail':'Email','ct.addr':'Address','ct.copy':'Copy email','ct.copied':'Email copied',
  'ft.legal':'Legal notice','ft.priv':'Privacy','ft.draft':'Draft v11 · June 2025 portfolio and site photos'}
 };
-/* News: la más reciente primero. d = año-mes; h = apartado al que enlaza; im = foto */
+/* News: la más reciente primero. d = año-mes; h = apartado al que enlaza (opcional); g = más fotos (opcional); im = foto */
 const NEWS=[
+{d:'2026-12',im:{f:'img/news-147-madrid-1.jpg',w:1672,h:941},g:[{f:'img/news-147-madrid-2.jpg',w:1672,h:941},{f:'img/news-147-madrid-3.jpg',w:417,h:906}],
+ t:{es:'WIP · 147 viviendas industrializadas en Madrid',ca:'WIP · 147 habitatges industrialitzats a Madrid',en:'WIP · 147 industrialised homes in Madrid'},
+ x:{es:'Viviendas adosadas de dos plantas, con aparcamiento cubierto en la entrada y una zona común con jardín y piscina.',ca:"Habitatges adossats de dues plantes, amb aparcament cobert a l'entrada i una zona comuna amb jardí i piscina.",en:'Two-storey terraced homes, with covered parking at the entrance and a shared garden with a pool.'}},
 {d:'2026-12',h:'neotec',im:{f:'neotec/residencial-01.jpg',w:1600,h:901,fit:1},
  t:{es:'NEOTEC, ya en la web',ca:'NEOTEC, ja al web',en:'NEOTEC, now on our website'},
  x:{es:'Las presentaciones del sistema constructivo industrializado, residencial y terciario, se pueden consultar y descargar.',ca:'Les presentacions del sistema constructiu industrialitzat, residencial i terciari, es poden consultar i descarregar.',en:'The presentations of the industrialised construction system, residential and non-residential, are available to read and download.'}}
@@ -827,7 +831,8 @@ const renderDoc=()=>{const m=NM[nd.s],p=m.p[0],st=$('#d-stage');
  const i=NEO.indexOf(nd),pr=NEO[(i-1+NEO.length)%NEO.length],nx=NEO[(i+1)%NEO.length];
  $('#d-next').innerHTML=(pr!==nx?`<a href="#neotec/${pr.s}">← ${esc(ntr(pr.t))}</a>`:'')+`<a href="#neotec/${nx.s}">${esc(ntr(nx.t))} →</a>`};
 const nwDate=d=>{const[y,m]=d.split('-').map(Number),s=new Intl.DateTimeFormat({es:'es-ES',ca:'ca-ES',en:'en-GB'}[L],{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));return s.charAt(0).toUpperCase()+s.slice(1)};
-const renderNews=()=>{$('#nw-list').innerHTML=NEWS.map(n=>{const m=n.im;return `<article><figure><a href="#${n.h}" tabindex="-1" aria-hidden="true"><img src="${esc(m.f)}" alt="" width="${m.w}" height="${m.h}"${m.fit?' class="fit"':''}${fp(m)} loading="lazy" decoding="async"></a></figure><div><time datetime="${n.d}">${esc(nwDate(n.d))}</time><h2>${esc(tr(n.t))}</h2><p>${esc(tr(n.x))}</p><a class="more" href="#${n.h}" aria-label="${esc(t('nw.more')+': '+tr(n.t))}">${esc(t('nw.more'))}</a></div></article>`}).join('')};
+const renderNews=()=>{$('#nw-list').innerHTML=NEWS.map(n=>{const pic=m=>`<img src="${esc(m.f)}" alt="" width="${m.w}" height="${m.h}"${m.fit?' class="fit"':''}${fp(m)} loading="lazy" decoding="async">`;
+ return `<article><div><figure>${n.h?`<a href="#${n.h}" tabindex="-1" aria-hidden="true">${pic(n.im)}</a>`:pic(n.im)}</figure>${n.g?`<div class="nwg">${n.g.map(m=>`<span style="flex:${m.w/m.h} 1 0;aspect-ratio:${m.w}/${m.h}">${pic(m)}</span>`).join('')}</div>`:''}</div><div><time datetime="${n.d}">${esc(nwDate(n.d))}</time><h2>${esc(tr(n.t))}</h2><p>${esc(tr(n.x))}</p>${n.h?`<a class="more" href="#${n.h}" aria-label="${esc(t('nw.more')+': '+tr(n.t))}">${esc(t('nw.more'))}</a>`:''}</div></article>`}).join('')};
 const renderAll=()=>{renderStatic();renderNews();renderList();renderSearch();heroText();renderNeo();if(cur&&view==='pj')renderProject()};
 /* capas */
 const mshut=()=>{const m=$('#menu');if(m.hidden)return false;m.hidden=true;$('#b-menu').setAttribute('aria-expanded','false');return true};
