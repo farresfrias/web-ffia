@@ -733,7 +733,15 @@ const nm=p=>typeof p.n==='string'?p.n:(p.n[L]||p.n.es);
 const cnm=p=>{const s=nm(p),m=s.match(/^\d[\d.,]*\s+(.+)$/);return m?m[1].charAt(0).toUpperCase()+m[1].slice(1):s};
 const tr=o=>o?(o[L]||o.es):'';
 const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const shown=()=>P.filter(p=>(!st.cat||p.c===st.cat)&&(!st.e||p.e===st.e));
+/* orden (Joan, 27/12/2026): cambia cada vez que se abre la web: destacados, terminados y en curso, proyecto y concursos, paralizados; sin dos seguidos del mismo lugar */
+const STAR=['ansa-mataro','nova-alcoholera-manresa','brises-del-maresme','lescala','parc-de-lalba-cerdanyola','celere-arts-montcada','anola-malgrat','cala-corb-es-castell','castell-villavecchia-sant-hilari','corsega-518-barcelona','saragossa-montmelo','recas'];
+{const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const g=[[],[],[],[]],out=[];
+ P.forEach(p=>g[STAR.includes(p.s)?0:p.e==='fin'||p.e==='cur'?1:p.e==='par'?3:2].push(p));
+ g.forEach(a=>{let n=0;do mix(a);while(n++<300&&a.some((p,i)=>{const q=i?a[i-1]:out[out.length-1];return q&&q.loc===p.loc}));out.push(...a)});
+ P.splice(0,P.length,...out)}
+/* con un filtro puesto, del más reciente al más antiguo */
+const shown=()=>{const f=P.filter(p=>(!st.cat||p.c===st.cat)&&(!st.e||p.e===st.e));return st.cat||st.e?f.sort((a,b)=>(b.y2||b.y)-(a.y2||a.y)||b.y-a.y):f};
 const place=p=>p.loc||t('c.'+p.c);
 const fp=im=>im&&(im.x!=null||im.y!=null)?` style="object-position:${im.x??50}% ${im.y??50}%"`:'';
 /* portada */
