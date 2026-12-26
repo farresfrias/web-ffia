@@ -44,7 +44,18 @@ i.ffia{font-style:italic;font-weight:700}
 .ico{width:48px;height:48px;display:grid;place-items:center;flex:none}
 .ico svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round}
 .burger{display:flex;flex-direction:column;justify-content:center;gap:9px;align-items:flex-end}
-.burger i{display:block;width:34px;height:1.5px;background:var(--rule)}
+.burger i{display:block;width:34px;height:1.5px;background:var(--rule);transition:transform .25s ease,background-color .25s ease}
+.burger[aria-expanded=true] i{background:var(--ink)}
+.burger[aria-expanded=true] i:first-child{transform:translateY(5.25px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:translateY(-5.25px) rotate(-45deg)}
+.top .bar{position:relative}
+.drop{position:absolute;top:100%;right:clamp(18px,4.5vw,40px);min-width:220px;max-height:calc(100svh - 72px);overflow-y:auto;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:14px 26px 10px;animation:drop .2s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.drop nav a{display:block;padding:9px 0;font-size:22px;line-height:1.3}
+.drop nav a:hover,.drop nav a[aria-current=page]{color:var(--mute)}
+.drop .lang{display:flex;margin-top:10px;border-top:1px solid var(--rule);padding-top:6px;font-weight:400;font-size:15px}
+.drop .lang button{min-width:44px;min-height:44px;color:var(--mute);text-align:left}
+.drop .lang button[aria-pressed=true]{color:var(--ink)}
 </style>
 <style id="neotec">
 :root{--neo:light-dark(#004638,#8fcdb1)}
@@ -83,7 +94,11 @@ i.ffia{font-style:italic;font-weight:700}
 <a class="brand" href="#inicio" aria-label="ffia · farrés.frias Architects"><svg width="60" height="34" aria-hidden="true"><use href="#lg-imag" width="100%" height="100%"/></svg></a>
 <a class="neo" href="#neotec" aria-label="NEOTEC · sistema constructivo" data-ta="nt.aria"><svg viewBox="0 0 1049 278" aria-hidden="true"><use href="#lg-neo" width="100%" height="100%"/></svg></a>
 <button class="ico" id="b-search" aria-label="Buscar" data-ta="ui.search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.3"/><path d="M15.6 15.6l6 6"/></svg></button>
-<button class="ico burger" id="b-menu" aria-label="Menú" data-ta="ui.menu"><i></i><i></i></button>
+<button class="ico burger" id="b-menu" aria-label="Menú" data-ta="ui.menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<div class="drop" id="menu" hidden>
+<nav aria-label="Menú" data-ta="ui.menu"><a href="#proyectos" data-t="nav.proyectos">Proyectos</a><a href="#news" data-t="nav.news">News</a><a href="#estudio" data-t="nav.estudio">Estudio</a><a href="#contacto" data-t="nav.contacto">Contacto</a></nav>
+<div class="lang" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="true">es</button><button data-l="ca" aria-pressed="false">ca</button><button data-l="en" aria-pressed="false">en</button></div>
+</div>
 </div></header>
 
 <style>
@@ -231,6 +246,25 @@ i.ffia{font-style:italic;font-weight:700}
 <nav class="pnext" id="d-next" aria-label="NEOTEC"></nav>
 </div></main>
 
+<style>
+.nw{display:grid;gap:clamp(48px,7vw,88px)}
+.nw article{display:grid;gap:18px clamp(24px,4vw,56px);align-items:center}
+@media(min-width:760px){.nw article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.nw figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--box)}
+.nw figure a{display:block;height:100%}
+.nw img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.04);transition:filter .5s ease}
+.nw img.fit{object-fit:contain}
+.nw article:hover img{filter:none}
+.nw time{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.nw h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:4px 0 12px}
+.nw p{margin:0;color:var(--soft)}
+.nw .more{display:inline-block;margin-top:10px;padding:8px 0;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+</style>
+<main id="v-nw" class="view" hidden><div class="wrap">
+<h1 class="ptitle" data-t="nav.news">News</h1>
+<div class="nw" id="nw-list"></div>
+</div></main>
+
 <main id="v-ct" class="view" hidden><div class="wrap">
 <h1 class="ptitle" data-t="ct.label">Contacto</h1>
 <h2 class="psub" data-t="ct.lead">Cuéntanos tu proyecto.</h2>
@@ -249,8 +283,8 @@ i.ffia{font-style:italic;font-weight:700}
 .foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid var(--rule);padding-top:20px}
 .foot a:hover{color:var(--ink)}
 .flang{display:flex;margin-left:auto}
-.flang button,.mlang button{min-width:40px;min-height:44px;color:var(--mute)}
-.flang button[aria-pressed=true],.mlang button[aria-pressed=true]{color:var(--ink)}
+.flang button{min-width:40px;min-height:44px;color:var(--mute)}
+.flang button[aria-pressed=true]{color:var(--ink)}
 .foot .draft{flex-basis:100%;font-size:13px}
 </style>
 <footer class="foot"><div class="wrap">
@@ -264,10 +298,6 @@ i.ffia{font-style:italic;font-weight:700}
 <style>
 .ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
 .ov .ico svg{width:24px;height:24px}
-.mnav{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:clamp(48px,12vh,120px)}
-.mnav a{font-size:clamp(34px,6vw,54px);padding:6px 0}
-.mnav a[aria-current=page]{color:var(--mute)}
-.mlang{display:flex;justify-content:center;margin-top:40px;font-weight:400}
 .sbody{margin-top:clamp(28px,6vh,64px)}
 .sbody input{width:100%;border:0;border-bottom:1.5px solid var(--rule);background:transparent;color:var(--ink);font:300 clamp(24px,3.4vw,36px)/1.3 inherit;padding:8px 0;border-radius:0}
 .sbody input:focus{outline:none;border-bottom-color:var(--ink)}
@@ -292,12 +322,6 @@ i.ffia{font-style:italic;font-weight:700}
 .sc span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .sres .none{font-size:17px;color:var(--mute);margin-top:28px}
 </style>
-<div class="ov" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
-<div class="wrap bar"><a class="brand" href="#inicio" aria-label="ffia"><svg width="60" height="34" aria-hidden="true"><use href="#lg-imag" width="100%" height="100%"/></svg></a><a class="neo" href="#neotec" aria-label="NEOTEC · sistema constructivo" data-ta="nt.aria"><svg viewBox="0 0 1049 278" aria-hidden="true"><use href="#lg-neo" width="100%" height="100%"/></svg></a>
-<button class="ico" data-close aria-label="Cerrar" data-ta="ui.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
-<nav class="mnav"><a href="#proyectos" data-t="nav.proyectos">Proyectos</a><a href="#estudio" data-t="nav.estudio">Estudio</a><a href="#contacto" data-t="nav.contacto">Contacto</a></nav>
-<div class="mlang lang" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="true">es</button><button data-l="ca" aria-pressed="false">ca</button><button data-l="en" aria-pressed="false">en</button></div>
-</div>
 <div class="ov" id="search" role="dialog" aria-modal="true" aria-label="Buscar" hidden>
 <div class="wrap bar"><a class="brand" href="#inicio" aria-label="ffia"><svg width="60" height="34" aria-hidden="true"><use href="#lg-imag" width="100%" height="100%"/></svg></a><a class="neo" href="#neotec" aria-label="NEOTEC · sistema constructivo" data-ta="nt.aria"><svg viewBox="0 0 1049 278" aria-hidden="true"><use href="#lg-neo" width="100%" height="100%"/></svg></a>
 <button class="ico" data-close aria-label="Cerrar" data-ta="ui.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
@@ -616,7 +640,7 @@ const P=[
 ];
 const TEAM=[['Joan Farrés','ceo_m','joan-farres',600],['Montse Frias','ceo_f','montse-frias',600],['Marc Gomis','arq_m','marc-gomis',400],['Laia Jiménez','arq_f','laia-jimenez',400],['Julio Fuentes','arq_m','julio-fuentes',400],['Joan Carles Carreras','at','joan-carles-carreras',400],['Ilyes Abdelkader Hammoudi','ai','ilyes-abdelkader-hammoudi',400],['Pere Prats','arq_m','pere-prats',400],['Albert Barranco','arq_m','albert-barranco',400],['Emilie Moreau','bim_f','emilie-moreau',400],['Jessica Quispe','arq_f','jessica-quispe',560]];
 const T={
-es:{'nt.aria':'NEOTEC · sistema constructivo','nt.acc':'Acceso usuarios','nt.sub':'Sistema constructivo industrializado','nt.lead':'De la lógica tradicional a un modelo industrializado, eficiente y controlado: <strong>estructura, envolvente, instalaciones, climatización y control digital en una única estrategia.</strong>','nt.p.ef':'Eficiencia','nt.p.ef.d':'Menor demanda energética y menor coste de explotación del edificio.','nt.p.co':'Control','nt.p.co.d':'Procesos definidos, BIM y precisión de ejecución: plazos y costes con certeza.','nt.p.ca':'Calidad','nt.p.ca.d':'Soluciones de altas prestaciones y acabados integrados, sin improvisación en obra.','nt.p.so':'Sostenibilidad','nt.p.so.d':'Materiales reciclables y renovables, menos consumos y menos emisiones.','nt.docs':'Documentación','nt.back':'← NEOTEC','nt.pp':n=>n+' páginas','nt.page':(i,n)=>'Página '+i+' de '+n,'nt.pdf':mb=>'Descargar PDF · '+mb+' MB','nt.lang':'','h.label':'Proyectos destacados','h.xm':'Pulsa','h.xma':'Pulsa para ver la felicitación en color','h.pause':'Pausar','h.play':'Reproducir','nav.proyectos':'Proyectos','nav.estudio':'Estudio','nav.contacto':'Contacto','lang':'Idioma','ui.search':'Buscar','ui.menu':'Menú','ui.close':'Cerrar',
+es:{'nt.aria':'NEOTEC · sistema constructivo','nt.acc':'Acceso usuarios','nt.sub':'Sistema constructivo industrializado','nt.lead':'De la lógica tradicional a un modelo industrializado, eficiente y controlado: <strong>estructura, envolvente, instalaciones, climatización y control digital en una única estrategia.</strong>','nt.p.ef':'Eficiencia','nt.p.ef.d':'Menor demanda energética y menor coste de explotación del edificio.','nt.p.co':'Control','nt.p.co.d':'Procesos definidos, BIM y precisión de ejecución: plazos y costes con certeza.','nt.p.ca':'Calidad','nt.p.ca.d':'Soluciones de altas prestaciones y acabados integrados, sin improvisación en obra.','nt.p.so':'Sostenibilidad','nt.p.so.d':'Materiales reciclables y renovables, menos consumos y menos emisiones.','nt.docs':'Documentación','nt.back':'← NEOTEC','nt.pp':n=>n+' páginas','nt.page':(i,n)=>'Página '+i+' de '+n,'nt.pdf':mb=>'Descargar PDF · '+mb+' MB','nt.lang':'','h.label':'Proyectos destacados','h.xm':'Pulsa','h.xma':'Pulsa para ver la felicitación en color','h.pause':'Pausar','h.play':'Reproducir','nav.proyectos':'Proyectos','nav.news':'News','nw.more':"Ver más",'nav.estudio':'Estudio','nav.contacto':'Contacto','lang':'Idioma','ui.search':'Buscar','ui.menu':'Menú','ui.close':'Cerrar',
  's.ph':'Buscar proyecto, lugar o cliente','s.none':'Ningún proyecto encontrado.','fl.all':'Todo','fl.n':n=>`${n} ${n==1?'proyecto':'proyectos'}`,'fl.clear':'Quitar filtro',
  'cs.pl':'Plurifamiliar','cs.un':'Unifamiliar','cs.eq':'Equipamientos','c.pl':'Plurifamiliar','c.un':'Unifamiliar','c.eq':'Equipamientos e infraestructuras',
  'fs.fin':'Terminados','fs.cur':'En curso','fs.pro':'En proyecto','fs.con':'Concursos','e.cur':'En curso','e.fin':'Finalizado','e.pro':'Proyecto','e.con':'Concurso','ty.new':'Obra nueva','ty.ref':'Reforma','ty.pl':'Plurifamiliar','ty.inf':'Infraestructura',
@@ -629,7 +653,7 @@ es:{'nt.aria':'NEOTEC · sistema constructivo','nt.acc':'Acceso usuarios','nt.su
  'tm.ceo_m':'arquitecto y CEO','tm.ceo_f':'arquitecta y CEO','tm.arq_m':'arquitecto','tm.arq_f':'arquitecta','tm.at':'arquitecto técnico','tm.ai':'arquitecto y diseñador de interiores','tm.bim_f':'consultora BIM',
  'ct.label':'Contacto','ct.lead':'Cuéntanos tu proyecto.','ct.mail':'Correo','ct.addr':'Dirección','ct.copy':'Copiar correo','ct.copied':'Correo copiado',
  'ft.legal':'Aviso legal','ft.priv':'Privacidad','ft.draft':'Borrador v11 · portfolio de junio de 2025 y fotos de obra'},
-ca:{'nt.aria':'NEOTEC · sistema constructiu','nt.acc':'Accés usuaris','nt.sub':'Sistema constructiu industrialitzat','nt.lead':'De la lògica tradicional a un model industrialitzat, eficient i controlat: <strong>estructura, envolupant, instal·lacions, climatització i control digital en una única estratègia.</strong>','nt.p.ef':'Eficiència','nt.p.ef.d':'Menys demanda energètica i menys cost d’explotació de l’edifici.','nt.p.co':'Control','nt.p.co.d':'Processos definits, BIM i precisió d’execució: terminis i costos amb certesa.','nt.p.ca':'Qualitat','nt.p.ca.d':'Solucions d’altes prestacions i acabats integrats, sense improvisació a l’obra.','nt.p.so':'Sostenibilitat','nt.p.so.d':'Materials reciclables i renovables, menys consums i menys emissions.','nt.docs':'Documentació','nt.back':'← NEOTEC','nt.pp':n=>n+' pàgines','nt.page':(i,n)=>'Pàgina '+i+' de '+n,'nt.pdf':mb=>'Descarregar PDF · '+mb+' MB','nt.lang':'Documents en castellà.','h.label':'Projectes destacats','h.xm':'Prem','h.xma':'Prem per veure la felicitació en color','h.pause':'Pausa','h.play':'Reprodueix','nav.proyectos':'Projectes','nav.estudio':'Estudi','nav.contacto':'Contacte','lang':'Idioma','ui.search':'Cercar','ui.menu':'Menú','ui.close':'Tancar',
+ca:{'nt.aria':'NEOTEC · sistema constructiu','nt.acc':'Accés usuaris','nt.sub':'Sistema constructiu industrialitzat','nt.lead':'De la lògica tradicional a un model industrialitzat, eficient i controlat: <strong>estructura, envolupant, instal·lacions, climatització i control digital en una única estratègia.</strong>','nt.p.ef':'Eficiència','nt.p.ef.d':'Menys demanda energètica i menys cost d’explotació de l’edifici.','nt.p.co':'Control','nt.p.co.d':'Processos definits, BIM i precisió d’execució: terminis i costos amb certesa.','nt.p.ca':'Qualitat','nt.p.ca.d':'Solucions d’altes prestacions i acabats integrats, sense improvisació a l’obra.','nt.p.so':'Sostenibilitat','nt.p.so.d':'Materials reciclables i renovables, menys consums i menys emissions.','nt.docs':'Documentació','nt.back':'← NEOTEC','nt.pp':n=>n+' pàgines','nt.page':(i,n)=>'Pàgina '+i+' de '+n,'nt.pdf':mb=>'Descarregar PDF · '+mb+' MB','nt.lang':'Documents en castellà.','h.label':'Projectes destacats','h.xm':'Prem','h.xma':'Prem per veure la felicitació en color','h.pause':'Pausa','h.play':'Reprodueix','nav.proyectos':'Projectes','nav.news':'News','nw.more':"Veure'n més",'nav.estudio':'Estudi','nav.contacto':'Contacte','lang':'Idioma','ui.search':'Cercar','ui.menu':'Menú','ui.close':'Tancar',
  's.ph':'Cerca projecte, lloc o client','s.none':'Cap projecte trobat.','fl.all':'Tot','fl.n':n=>`${n} ${n==1?'projecte':'projectes'}`,'fl.clear':'Treure el filtre',
  'cs.pl':'Plurifamiliar','cs.un':'Unifamiliar','cs.eq':'Equipaments','c.pl':'Plurifamiliar','c.un':'Unifamiliar','c.eq':'Equipaments i infraestructures',
  'fs.fin':'Acabats','fs.cur':'En curs','fs.pro':'En projecte','fs.con':'Concursos','e.cur':'En curs','e.fin':'Finalitzat','e.pro':'Projecte','e.con':'Concurs','ty.new':'Obra nova','ty.ref':'Reforma','ty.pl':'Plurifamiliar','ty.inf':'Infraestructura',
@@ -642,7 +666,7 @@ ca:{'nt.aria':'NEOTEC · sistema constructiu','nt.acc':'Accés usuaris','nt.sub'
  'tm.ceo_m':'arquitecte i CEO','tm.ceo_f':'arquitecta i CEO','tm.arq_m':'arquitecte','tm.arq_f':'arquitecta','tm.at':'arquitecte tècnic','tm.ai':"arquitecte i dissenyador d'interiors",'tm.bim_f':'consultora BIM',
  'ct.label':'Contacte','ct.lead':"Explica'ns el teu projecte.",'ct.mail':'Correu','ct.addr':'Adreça','ct.copy':'Copiar correu','ct.copied':'Correu copiat',
  'ft.legal':'Avís legal','ft.priv':'Privacitat','ft.draft':'Esborrany v11 · portfolio de juny de 2025 i fotos d’obra'},
-en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'Industrialised construction system','nt.lead':'From the traditional approach to an industrialised, efficient and controlled model: <strong>structure, envelope, building services, climate control and digital control in a single strategy.</strong>','nt.p.ef':'Efficiency','nt.p.ef.d':'Lower energy demand and lower running costs for the building.','nt.p.co':'Control','nt.p.co.d':'Defined processes, BIM and precise execution: certainty on time and cost.','nt.p.ca':'Quality','nt.p.ca.d':'High-performance solutions and integrated finishes, with no improvisation on site.','nt.p.so':'Sustainability','nt.p.so.d':'Recyclable and renewable materials, lower consumption and fewer emissions.','nt.docs':'Documents','nt.back':'← NEOTEC','nt.pp':n=>n+' pages','nt.page':(i,n)=>'Page '+i+' of '+n,'nt.pdf':mb=>'Download PDF · '+mb+' MB','nt.lang':'Documents in Spanish.','h.label':'Featured projects','h.xm':'Press','h.xma':'Press to see the greeting in colour','h.pause':'Pause','h.play':'Play','nav.proyectos':'Projects','nav.estudio':'Studio','nav.contacto':'Contact','lang':'Language','ui.search':'Search','ui.menu':'Menu','ui.close':'Close',
+en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'Industrialised construction system','nt.lead':'From the traditional approach to an industrialised, efficient and controlled model: <strong>structure, envelope, building services, climate control and digital control in a single strategy.</strong>','nt.p.ef':'Efficiency','nt.p.ef.d':'Lower energy demand and lower running costs for the building.','nt.p.co':'Control','nt.p.co.d':'Defined processes, BIM and precise execution: certainty on time and cost.','nt.p.ca':'Quality','nt.p.ca.d':'High-performance solutions and integrated finishes, with no improvisation on site.','nt.p.so':'Sustainability','nt.p.so.d':'Recyclable and renewable materials, lower consumption and fewer emissions.','nt.docs':'Documents','nt.back':'← NEOTEC','nt.pp':n=>n+' pages','nt.page':(i,n)=>'Page '+i+' of '+n,'nt.pdf':mb=>'Download PDF · '+mb+' MB','nt.lang':'Documents in Spanish.','h.label':'Featured projects','h.xm':'Press','h.xma':'Press to see the greeting in colour','h.pause':'Pause','h.play':'Play','nav.proyectos':'Projects','nav.news':'News','nw.more':"See more",'nav.estudio':'Studio','nav.contacto':'Contact','lang':'Language','ui.search':'Search','ui.menu':'Menu','ui.close':'Close',
  's.ph':'Search project, place or client','s.none':'No projects found.','fl.all':'All','fl.n':n=>`${n} ${n==1?'project':'projects'}`,'fl.clear':'Clear filter',
  'cs.pl':'Multi-family','cs.un':'Single-family','cs.eq':'Facilities','c.pl':'Multi-family housing','c.un':'Single-family housing','c.eq':'Facilities & infrastructure',
  'fs.fin':'Completed','fs.cur':'In progress','fs.pro':'Design stage','fs.con':'Competitions','e.cur':'In progress','e.fin':'Completed','e.pro':'Design stage','e.con':'Competition','ty.new':'New build','ty.ref':'Renovation','ty.pl':'Multi-family','ty.inf':'Infrastructure',
@@ -656,12 +680,21 @@ en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'In
  'ct.label':'Contact','ct.lead':'Tell us about your project.','ct.mail':'Email','ct.addr':'Address','ct.copy':'Copy email','ct.copied':'Email copied',
  'ft.legal':'Legal notice','ft.priv':'Privacy','ft.draft':'Draft v11 · June 2025 portfolio and site photos'}
 };
+/* News: la más reciente primero. d = año-mes; h = apartado al que enlaza; im = foto */
+const NEWS=[
+{d:'2026-12',h:'gasometro-terrassa',im:{f:'img/gasometro-terrassa-7.jpg',w:1200,h:1600,y:42},
+ t:{es:'Gasómetro, en obra',ca:'Gasómetro, en obra',en:'Gasómetro, on site'},
+ x:{es:'Nueva foto de la obra de Terrassa: 97 viviendas en dos edificios, de 58 y 39 viviendas, para Metrovacesa.',ca:"Nova foto de l'obra de Terrassa: 97 habitatges en dos edificis, de 58 i 39 habitatges, per a Metrovacesa.",en:'A new photo from the site in Terrassa: 97 homes in two buildings, of 58 and 39 homes, for Metrovacesa.'}},
+{d:'2026-12',h:'neotec',im:{f:'neotec/residencial-01.jpg',w:1600,h:901,fit:1},
+ t:{es:'NEOTEC, ya en la web',ca:'NEOTEC, ja al web',en:'NEOTEC, now on our website'},
+ x:{es:'Las presentaciones del sistema constructivo industrializado, residencial y terciario, se pueden consultar y descargar.',ca:'Les presentacions del sistema constructiu industrialitzat, residencial i terciari, es poden consultar i descarregar.',en:'The presentations of the industrialised construction system, residential and non-residential, are available to read and download.'}}
+];
 let L='es';
 /* siempre se entra en castellano (Joan, 18/12/2026); el idioma elegido dura mientras se navega y no se guarda */try{localStorage.removeItem('ffia-lang')}catch(err){}
 const $=s=>document.querySelector(s);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st={cat:null,e:null,q:''};
-const V={cv:$('#v-cover'),home:$('#v-home'),pj:$('#v-pj'),st:$('#v-st'),ct:$('#v-ct'),nt:$('#v-nt'),nd:$('#v-nd')};
+const V={cv:$('#v-cover'),home:$('#v-home'),pj:$('#v-pj'),st:$('#v-st'),ct:$('#v-ct'),nt:$('#v-nt'),nd:$('#v-nd'),nw:$('#v-nw')};
 const list=$('#list'),fnote=$('#fnote'),q=$('#q'),sres=$('#sres'),sf=$('#sf'),sfe=$('#sfe');
 let view='home',homeY=0,cur=null,gi=0,opener=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -782,12 +815,17 @@ const renderDoc=()=>{const m=NM[nd.s],p=m.p[0],st=$('#d-stage');
  dstage();
  const i=NEO.indexOf(nd),pr=NEO[(i-1+NEO.length)%NEO.length],nx=NEO[(i+1)%NEO.length];
  $('#d-next').innerHTML=(pr!==nx?`<a href="#neotec/${pr.s}">← ${esc(ntr(pr.t))}</a>`:'')+`<a href="#neotec/${nx.s}">${esc(ntr(nx.t))} →</a>`};
-const renderAll=()=>{renderStatic();renderList();renderSearch();heroText();renderNeo();if(cur&&view==='pj')renderProject()};
+const nwDate=d=>{const[y,m]=d.split('-').map(Number),s=new Intl.DateTimeFormat({es:'es-ES',ca:'ca-ES',en:'en-GB'}[L],{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));return s.charAt(0).toUpperCase()+s.slice(1)};
+const renderNews=()=>{$('#nw-list').innerHTML=NEWS.map(n=>{const m=n.im;return `<article><figure><a href="#${n.h}" tabindex="-1" aria-hidden="true"><img src="${esc(m.f)}" alt="" width="${m.w}" height="${m.h}"${m.fit?' class="fit"':''}${fp(m)} loading="lazy" decoding="async"></a></figure><div><time datetime="${n.d}">${esc(nwDate(n.d))}</time><h2>${esc(tr(n.t))}</h2><p>${esc(tr(n.x))}</p><a class="more" href="#${n.h}" aria-label="${esc(t('nw.more')+': '+tr(n.t))}">${esc(t('nw.more'))}</a></div></article>`}).join('')};
+const renderAll=()=>{renderStatic();renderNews();renderList();renderSearch();heroText();renderNeo();if(cur&&view==='pj')renderProject()};
 /* capas */
-const openOv=(id,btn)=>{opener=btn||document.activeElement;const o=$('#'+id);o.hidden=false;document.documentElement.style.overflow='hidden';
+const mshut=()=>{const m=$('#menu');if(m.hidden)return false;m.hidden=true;$('#b-menu').setAttribute('aria-expanded','false');return true};
+const mopen=()=>{opener=$('#b-menu');$('#menu').hidden=false;opener.setAttribute('aria-expanded','true');
+ $('#menu').querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+({home:'proyectos',nw:'news',st:'estudio',ct:'contacto'}[view]||''))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const openOv=(id,btn)=>{mshut();opener=btn||document.activeElement;const o=$('#'+id);o.hidden=false;document.documentElement.style.overflow='hidden';
  if(id==='search'){renderSearch();o.scrollTop=0;o.style.setProperty('--bh',o.querySelector('.bar').offsetHeight+'px');if(matchMedia('(hover:hover) and (pointer:fine)').matches)q.focus();else o.querySelector('[data-close]').focus({preventScroll:true})}else o.querySelector('[data-close]').focus();
- $('#menu').querySelectorAll('.mnav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+({home:'proyectos',st:'estudio',ct:'contacto'}[view]||'')))};
-const closeOv=()=>{let was=false;['menu','search'].forEach(id=>{const o=$('#'+id);if(!o.hidden){o.hidden=true;was=true}});document.documentElement.style.overflow='';return was};
+ };
+const closeOv=()=>{let was=mshut();const o=$('#search');if(!o.hidden){o.hidden=true;was=true}document.documentElement.style.overflow='';return was};
 /* rutas */
 const show=v=>{Object.entries(V).forEach(([k,el])=>{el.hidden=k!==v});view=v;document.querySelectorAll('.neo').forEach(a=>{if(v==='nt'||v==='nd')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});hrun()};
 const route=()=>{
@@ -795,9 +833,10 @@ const route=()=>{
  const back=closeOv();
  const p=P.find(x=>x.s===h);
  const leaving=view==='home';
- if(leaving&&(p||h==='estudio'||h==='contacto'||h.startsWith('neotec')))homeY=scrollY;
+ if(leaving&&(p||h==='estudio'||h==='contacto'||h==='news'||h.startsWith('neotec')))homeY=scrollY;
  if(p){cur=p;gi=0;renderProject();show('pj');scrollTo(0,0);document.title=nm(p)+' · ffia'}
  else if(h==='estudio'){show('st');scrollTo(0,0);document.title=t('st.label')+' · ffia'}
+ else if(h==='news'){show('nw');scrollTo(0,0);document.title='News · ffia'}
  else if(h==='contacto'){show('ct');scrollTo(0,0);document.title=t('ct.label')+' · ffia'}
  else if(h==='neotec'){show('nt');scrollTo(0,0);document.title='NEOTEC · ffia'}
  else if(h.startsWith('neotec/')&&NEO.some(x=>x.s===h.slice(7))){const d=NEO.find(x=>x.s===h.slice(7));if(nd!==d){nd=d;di=0}renderDoc();show('nd');scrollTo(0,0);document.title=ntr(d.t)+' · NEOTEC'}
@@ -806,9 +845,10 @@ const route=()=>{
  if(back&&opener&&document.contains(opener)&&!opener.closest('[hidden]'))opener.focus({preventScroll:true});
 };
 const setLang=l=>{if(!T[l]||l===L)return;L=l;renderAll();
- document.title=view==='nt'?'NEOTEC · ffia':view==='nd'&&nd?ntr(nd.t)+' · NEOTEC':view==='pj'&&cur?nm(cur)+' · ffia':view==='st'?t('st.label')+' · ffia':view==='ct'?t('ct.label')+' · ffia':view==='home'?t('nav.proyectos')+' · ffia':'ffia · farrés.frias Architects'};
+ document.title=view==='nt'?'NEOTEC · ffia':view==='nd'&&nd?ntr(nd.t)+' · NEOTEC':view==='pj'&&cur?nm(cur)+' · ffia':view==='nw'?'News · ffia':view==='st'?t('st.label')+' · ffia':view==='ct'?t('ct.label')+' · ffia':view==='home'?t('nav.proyectos')+' · ffia':'ffia · farrés.frias Architects'};
 const copy=()=>{const b=$('#copy');try{navigator.clipboard.writeText('jfarres@farresfrias.com').then(()=>{b.textContent=t('ct.copied');setTimeout(()=>{b.textContent=t('ct.copy')},1800)}).catch(()=>{b.textContent='jfarres@farresfrias.com'})}catch(err){b.textContent='jfarres@farresfrias.com'}};
 document.addEventListener('click',e=>{
+ if(!$('#menu').hidden&&!e.target.closest('.top')){e.preventDefault();mshut();hs.classList.remove('press');hrun();return}
  const it=e.target.closest('.it');
  if(it){e.preventDefault();if(it.classList.contains('go'))return;const s=it.dataset.s;const img=it.querySelector('img');if(rm||!img){location.hash=s;return}it.classList.add('go');setTimeout(()=>{location.hash=s},560);return}
  const l=e.target.closest('.lang button');if(l){setLang(l.dataset.l);return}
@@ -816,10 +856,10 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#hplay')){hpaused=!hpaused;heroText();hrun();return}
  if(e.target.closest('#hxm')){xmReveal();return}
  if(e.target.closest('#hslides')||e.target.closest('#hlink')){e.preventDefault();hopen();return}
- if(e.target.closest('#b-menu')){openOv('menu',$('#b-menu'));return}
+ if(e.target.closest('#b-menu')){if(!mshut())mopen();return}
  if(e.target.closest('#b-search')){openOv('search',$('#b-search'));return}
  if(e.target.closest('[data-close]')){closeOv();if(opener&&document.contains(opener))opener.focus({preventScroll:true});return}
- const a=e.target.closest('.ov a[href^="#"]');
+ const a=e.target.closest('.ov a[href^="#"],.top a[href^="#"]');
  if(a&&a.getAttribute('href')===location.hash){e.preventDefault();closeOv();if(a.getAttribute('href')==='#proyectos'&&view==='home')scrollTo(0,0);return}
  const c=e.target.closest('#sf button');if(c){st.cat=c.dataset.c||null;renderSearch();renderList();$('#search').scrollTop=0;return}
  const ce=e.target.closest('#sfe button');if(ce){st.e=st.e===ce.dataset.e?null:ce.dataset.e;renderSearch();renderList();$('#search').scrollTop=0;return}
