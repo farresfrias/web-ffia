@@ -580,6 +580,13 @@ const P=[
     ca:"Rehabilitació integral d'un edifici d'habitatges de l'Eixample, al carrer de Còrsega, amb canvi d'ús de la planta baixa a apartaments turístics. Els nous apartaments tenen dos dormitoris, sala amb cuina integrada i bany, amb llum natural i ventilació creuada. Es conserven i es restauren motllures, fusteries i paviments hidràulics, i es respecta la composició de la façana. L'edifici s'adapta a la normativa d'accessibilitat, protecció contra incendis i eficiència energètica, amb millor aïllament tèrmic i acústic i instal·lacions noves.",
     en:"Full rehabilitation of an Eixample apartment building on Carrer de Còrsega, with the ground floor converted into tourist apartments. The new units have two bedrooms, a living room with an open kitchen and a bathroom, with daylight and cross ventilation. Mouldings, joinery and encaustic tile floors are kept and restored, and the composition of the façade is respected. The building is brought up to current accessibility, fire safety and energy standards, with better thermal and acoustic insulation and new services."},
  tm:[["str", "own"], ["ins", "own"], ["con", "var"]]},
+{s:'viladecans-logistica',n:{es:'Edificio logístico municipal',ca:'Edifici logístic municipal',en:'Municipal logistics building'},c:'eq',e:'fin',loc:'Viladecans',cli:null,m2:null,lot:null,v:null,y:null,on:false,ty:null,b:null,
+ ph:[{"f": "img/viladecans-logistica-1.jpg", "w": 1512, "h": 1400, "x": 78, "y": 40, "t": "img/viladecans-logistica-t.jpg", "tx": 0, "tw": 238},{"f": "img/viladecans-logistica-2.jpg", "w": 1512, "h": 1886, "t": "img/viladecans-logistica-t.jpg", "tx": 242, "tw": 176},{"f": "img/viladecans-logistica-3.jpg", "w": 1512, "h": 1008, "t": "img/viladecans-logistica-t.jpg", "tx": 422, "tw": 330},{"f": "img/viladecans-logistica-4.jpg", "w": 1600, "h": 1067, "t": "img/viladecans-logistica-t.jpg", "tx": 756, "tw": 330},{"f": "img/viladecans-logistica-5.jpg", "w": 1600, "h": 1067, "t": "img/viladecans-logistica-t.jpg", "tx": 1090, "tw": 330}],
+ sub:{es:'Una nave municipal envuelta en metal para el mantenimiento y la logística de la ciudad',ca:'Una nau municipal embolcallada en metall per al manteniment i la logística de la ciutat',en:'A metal-clad municipal building for the city’s maintenance and logistics'},
+ d:{es:'Equipamiento municipal de mantenimiento y logística en Viladecans. Un volumen alargado y compacto, revestido con paneles metálicos, con grandes portones en planta baja para los vehículos y ventanas corridas en las plantas superiores. En una de las fachadas largas, unas lamas horizontales protegen las ventanas del sol.',
+    ca:'Equipament municipal de manteniment i logística a Viladecans. Un volum allargat i compacte, revestit amb panells metàl·lics, amb grans portes a la planta baixa per als vehicles i finestres corregudes a les plantes superiors. En una de les façanes llargues, unes lamel·les horitzontals protegeixen les finestres del sol.',
+    en:'A municipal maintenance and logistics facility in Viladecans. A long, compact volume clad in metal panels, with large vehicle doors on the ground floor and ribbon windows on the upper floors. Along one of the long façades, horizontal louvres shade the windows from the sun.'},
+ tm:[]},
 {s:'subestacion-endesa-baqueira',n:{es:'Subestación Endesa',ca:'Subestació Endesa',en:'Endesa Substation'},c:'eq',e:'fin',loc:'Pla Tramuntana, Baqueira Beret',cli:'Endesa',m2:null,lot:null,v:null,y:2004,y2:2005,on:false,ty:'inf',b:null,
  ph:[{f:'img/subestacion-endesa-baqueira-1.jpg',w:1600,h:853,t:'img/subestacion-endesa-baqueira-t.jpg',tx:0,tw:413}],
  sub:{es:'Integración de infraestructuras energéticas',ca:"Integració d'infraestructures energètiques",en:'Integrating energy infrastructure'},
@@ -798,7 +805,7 @@ const renderProject=()=>{
  stage();
  $('#p-note').textContent=p.prov?t('ph.note'):'';
  $('#p-sub').textContent=end(tr(p.sub));
- const rows=[['f.loc',p.loc],['f.lot',p.lot?dec(p.lot)+' m²':null],['f.m2',p.m2?dec(p.m2)+' m²':null],['f.v',p.v?num(p.v):null],['f.b',p.b?eur(p.b):null],['f.cli',p.cli==='priv'?t('v.priv'):p.cli],['f.e',t('e.'+p.e)],['f.y',p.y?p.y+(p.y2?' – '+p.y2:p.on?' – '+t('v.on'):''):null],['f.ty',t('ty.'+p.ty)],['f.sys',p.sys]]
+ const rows=[['f.loc',p.loc],['f.lot',p.lot?dec(p.lot)+' m²':null],['f.m2',p.m2?dec(p.m2)+' m²':null],['f.v',p.v?num(p.v):null],['f.b',p.b?eur(p.b):null],['f.cli',p.cli==='priv'?t('v.priv'):p.cli],['f.e',t('e.'+p.e)],['f.y',p.y?p.y+(p.y2?' – '+p.y2:p.on?' – '+t('v.on'):''):null],['f.ty',p.ty?t('ty.'+p.ty):null],['f.sys',p.sys]]
   .filter(r=>r[1]).map(([k,v])=>[t(k),v]).concat(p.tm.map(([r,w])=>[t('r.'+r),w==='own'||w==='var'?t('v.'+w):w]));
  $('#p-facts').innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
  $('#p-desc').textContent=tr(p.d);
@@ -810,7 +817,7 @@ const renderTeam=()=>{$('#team').innerHTML=`<div class="tg2">${TEAM.slice(0,2).m
 /* buscador */
 const renderSearch=()=>{
  const k=fold(st.q.trim());
- const hit=p=>!k||fold([nm(p),p.loc||'',p.cli&&p.cli!=='priv'?p.cli:'',t('c.'+p.c),t('cs.'+p.c),t('e.'+p.e),p.y].join(' ')).includes(k);
+ const hit=p=>!k||fold([nm(p),p.loc||'',p.cli&&p.cli!=='priv'?p.cli:'',t('c.'+p.c),t('cs.'+p.c),t('e.'+p.e),p.y||''].join(' ')).includes(k);
  const base=P.filter(hit);
  const nc=c=>base.filter(p=>(!c||p.c===c)&&(!st.e||p.e===st.e)).length;
  const ne=x=>base.filter(p=>(!st.cat||p.c===st.cat)&&p.e===x).length;
@@ -818,7 +825,7 @@ const renderSearch=()=>{
  sf.innerHTML=b('',t('fl.all'))+['pl','un','eq'].filter(c=>P.some(p=>p.c===c)).map(c=>b(c,t('cs.'+c))).join('');
  sfe.innerHTML=['fin','cur','pro','par','con'].filter(x=>P.some(p=>p.e===x)&&(ne(x)||st.e===x)).map(x=>`<button data-e="${x}" aria-pressed="${st.e===x}">${esc(t('fs.'+x))}<small>${ne(x)}</small></button>`).join('');
  const f=shown().filter(hit);
- const card=p=>{const im=p.ph[0];return `<a class="sc" href="#${p.s}"><figure>${im?`<img src="${esc(im.f)}" alt="" width="${im.w}" height="${im.h}"${fp(im)} loading="lazy" decoding="async">`:''}</figure><b>${esc(nm(p))}</b><span>${esc(place(p))} · ${p.y}</span></a>`};
+ const card=p=>{const im=p.ph[0];return `<a class="sc" href="#${p.s}"><figure>${im?`<img src="${esc(im.f)}" alt="" width="${im.w}" height="${im.h}"${fp(im)} loading="lazy" decoding="async">`:''}</figure><b>${esc(nm(p))}</b><span>${esc(place(p))}${p.y?' · '+p.y:''}</span></a>`};
  const html=(st.cat?[st.cat]:['pl','un','eq']).map(c=>{const g=f.filter(p=>p.c===c);return g.length?`<h3 class="sh">${esc(t('cs.'+c))}<small>${g.length}</small></h3><div class="sgrid">${g.map(card).join('')}</div>`:''}).join('');
  sres.innerHTML=html||`<p class="none">${esc(t('s.none'))}</p>`;
 };
