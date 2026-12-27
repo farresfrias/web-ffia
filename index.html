@@ -741,7 +741,9 @@ const cnm=p=>{const s=nm(p),m=s.match(/^\d[\d.,]*\s+(.+)$/);return m?m[1].charAt
 const tr=o=>o?(o[L]||o.es):'';
 const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 /* orden (Joan, 27/12/2026): cambia cada vez que se abre la web: destacados, terminados y en curso, proyecto y concursos, paralizados; sin dos seguidos del mismo lugar */
-const STAR=['ansa-mataro','nova-alcoholera-manresa','brises-del-maresme','lescala','parc-de-lalba-cerdanyola','celere-arts-montcada','anola-malgrat','cala-corb-es-castell','castell-villavecchia-sant-hilari','corsega-518-barcelona','saragossa-montmelo','recas'];
+const STAR=['ansa-mataro','nova-alcoholera-manresa','brises-del-maresme','lescala','parc-de-lalba-cerdanyola','celere-arts-montcada','anola-malgrat','cala-corb-es-castell','saragossa-montmelo','recas'];
+/* fuera de la portada (Joan, 27/12/2026); siguen en proyectos */
+const NOCV=['castell-villavecchia-sant-hilari','corsega-518-barcelona'];
 {const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const g=[[],[],[],[]],out=[];
  P.forEach(p=>g[STAR.includes(p.s)?0:p.e==='fin'||p.e==='cur'?1:p.e==='par'?3:2].push(p));
@@ -808,7 +810,7 @@ const renderStatic=()=>{
 };
 /* portada dinámica */
 const XMAS={s:'',xm:1,lt:1,dur:1500,bx:55,by:49,hold:2800,until:'2027-01-07T00:00:00+01:00',n:{es:'¡Feliz Navidad y próspero 2027!',ca:'Bon Nadal i feliç 2027!',en:'Merry Christmas and a Happy 2027!'},ph:[{f:'img/navidad-2027.jpg',w:1320,h:2270}]};
-const HP=[...(Date.now()<Date.parse(XMAS.until)?[XMAS]:[]),...P.filter(p=>p.ph.length)];
+const HP=[...(Date.now()<Date.parse(XMAS.until)?[XMAS]:[]),...P.filter(p=>p.ph.length&&!NOCV.includes(p.s))];
 const hs=$('#hslides'),hdots=$('#hdots'),hplayB=$('#hplay');
 let hi=0,htimer=null,hpaused=rm,hhover=false,xmRev=false;
 const xmWait=()=>!!(HP[hi]&&HP[hi].xm&&!xmRev);
