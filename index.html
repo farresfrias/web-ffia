@@ -713,17 +713,17 @@ en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'In
  'ct.label':'Contact','ct.lead':'Tell us about your project.','ct.mail':'Email','ct.addr':'Address','ct.copy':'Copy email','ct.copied':'Email copied',
  'ft.legal':'Legal notice','ft.priv':'Privacy','ft.draft':'Draft v11 · June 2025 portfolio and site photos'}
 };
-/* News: la más reciente primero. d = año-mes; h = apartado al que enlaza (opcional); g = más fotos (opcional); im = foto */
+/* News: salen en este orden; la residencia, en última posición (Joan, 27/12/2026). d = año-mes; h = apartado al que enlaza (opcional); g = más fotos (opcional); im = foto */
 const NEWS=[
-{d:'2026-12',im:{f:'img/news-restyling-residencia-1.jpg',w:1434,h:900},g:[{f:'img/news-restyling-residencia-2.jpg',w:1538,h:900},{f:'img/news-restyling-residencia-3.jpg',w:1080,h:608}],
- t:{es:'Estudio · Restyling de una residencia de estudiantes',ca:"Estudi · Restyling d'una residència d'estudiants",en:'Study · Restyling of a student residence'},
- x:{es:'Estudio para renovar la imagen de las habitaciones: madera clara, tonos neutros y luz natural, con la cama, la zona de estudio y el almacenaje resueltos en un mismo espacio.',ca:"Estudi per renovar la imatge de les habitacions: fusta clara, tons neutres i llum natural, amb el llit, la zona d'estudi i l'emmagatzematge resolts en un mateix espai.",en:'A study to refresh the look of the bedrooms: light wood, neutral tones and natural light, with the bed, study area and storage worked out in a single space.'}},
 {d:'2026-12',im:{f:'img/news-147-madrid-1.jpg',w:1672,h:941},g:[{f:'img/news-147-madrid-2.jpg',w:1672,h:941},{f:'img/news-147-madrid-aerea.jpg',w:300,h:690}],
  t:{es:'WIP · 147 viviendas industrializadas en Madrid',ca:'WIP · 147 habitatges industrialitzats a Madrid',en:'WIP · 147 industrialised homes in Madrid'},
  x:{es:'Viviendas adosadas de dos plantas, con aparcamiento cubierto en la entrada y una zona común con jardín y piscina.',ca:"Habitatges adossats de dues plantes, amb aparcament cobert a l'entrada i una zona comuna amb jardí i piscina.",en:'Two-storey terraced homes, with covered parking at the entrance and a shared garden with a pool.'}},
 {d:'2026-12',h:'neotec',im:{f:'neotec/residencial-01.jpg',w:1600,h:901,fit:1},
  t:{es:'NEOTEC, ya en la web',ca:'NEOTEC, ja al web',en:'NEOTEC, now on our website'},
- x:{es:'Las presentaciones del sistema constructivo industrializado, residencial y terciario, se pueden consultar y descargar.',ca:'Les presentacions del sistema constructiu industrialitzat, residencial i terciari, es poden consultar i descarregar.',en:'The presentations of the industrialised construction system, residential and non-residential, are available to read and download.'}}
+ x:{es:'Las presentaciones del sistema constructivo industrializado, residencial y terciario, se pueden consultar y descargar.',ca:'Les presentacions del sistema constructiu industrialitzat, residencial i terciari, es poden consultar i descarregar.',en:'The presentations of the industrialised construction system, residential and non-residential, are available to read and download.'}},
+{d:'2026-12',im:{f:'img/news-restyling-residencia-1.jpg',w:1434,h:900},g:[{f:'img/news-restyling-residencia-2.jpg',w:1538,h:900},{f:'img/news-restyling-residencia-3.jpg',w:1080,h:608}],
+ t:{es:'Estudio · Restyling de una residencia de estudiantes',ca:"Estudi · Restyling d'una residència d'estudiants",en:'Study · Restyling of a student residence'},
+ x:{es:'Estudio para renovar la imagen de las habitaciones: madera clara, tonos neutros y luz natural, con la cama, la zona de estudio y el almacenaje resueltos en un mismo espacio.',ca:"Estudi per renovar la imatge de les habitacions: fusta clara, tons neutres i llum natural, amb el llit, la zona d'estudi i l'emmagatzematge resolts en un mateix espai.",en:'A study to refresh the look of the bedrooms: light wood, neutral tones and natural light, with the bed, study area and storage worked out in a single space.'}}
 ];
 let L='es';
 /* siempre se entra en castellano (Joan, 18/12/2026); el idioma elegido dura mientras se navega y no se guarda */try{localStorage.removeItem('ffia-lang')}catch(err){}
