@@ -713,7 +713,7 @@ en:{'nt.aria':'NEOTEC · construction system','nt.acc':'User login','nt.sub':'In
  'ct.label':'Contact','ct.lead':'Tell us about your project.','ct.mail':'Email','ct.addr':'Address','ct.copy':'Copy email','ct.copied':'Email copied',
  'ft.legal':'Legal notice','ft.priv':'Privacy','ft.draft':'Draft v11 · June 2025 portfolio and site photos'}
 };
-/* News: salen en este orden; la residencia, en última posición (Joan, 27/12/2026). d = año-mes; h = apartado al que enlaza (opcional); g = más fotos (opcional); im = foto */
+/* News: salen en este orden; la residencia, en última posición (Joan, 27/12/2026). d = año-mes o solo año; h = apartado al que enlaza (opcional); g = más fotos (opcional); im = foto */
 const NEWS=[
 {d:'2026-12',im:{f:'img/news-147-madrid-1.jpg',w:1672,h:941},g:[{f:'img/news-147-madrid-2.jpg',w:1672,h:941},{f:'img/news-147-madrid-aerea.jpg',w:300,h:690}],
  t:{es:'WIP · 147 viviendas industrializadas en Madrid',ca:'WIP · 147 habitatges industrialitzats a Madrid',en:'WIP · 147 industrialised homes in Madrid'},
@@ -721,7 +721,7 @@ const NEWS=[
 {d:'2026-12',h:'neotec',im:{f:'neotec/residencial-01.jpg',w:1600,h:901,fit:1},
  t:{es:'NEOTEC, ya en la web',ca:'NEOTEC, ja al web',en:'NEOTEC, now on our website'},
  x:{es:'Las presentaciones del sistema constructivo industrializado, residencial y terciario, se pueden consultar y descargar.',ca:'Les presentacions del sistema constructiu industrialitzat, residencial i terciari, es poden consultar i descarregar.',en:'The presentations of the industrialised construction system, residential and non-residential, are available to read and download.'}},
-{d:'2026-12',im:{f:'img/news-restyling-residencia-1.jpg',w:1434,h:900},g:[{f:'img/news-restyling-residencia-2.jpg',w:1538,h:900},{f:'img/news-restyling-residencia-3.jpg',w:1080,h:608}],
+{d:'2025',im:{f:'img/news-restyling-residencia-1.jpg',w:1434,h:900},g:[{f:'img/news-restyling-residencia-2.jpg',w:1538,h:900},{f:'img/news-restyling-residencia-3.jpg',w:1080,h:608}],
  t:{es:'Estudio · Restyling de una residencia de estudiantes',ca:"Estudi · Restyling d'una residència d'estudiants",en:'Study · Restyling of a student residence'},
  x:{es:'Estudio para renovar la imagen de las habitaciones: madera clara, tonos neutros y luz natural, con la cama, la zona de estudio y el almacenaje resueltos en un mismo espacio.',ca:"Estudi per renovar la imatge de les habitacions: fusta clara, tons neutres i llum natural, amb el llit, la zona d'estudi i l'emmagatzematge resolts en un mateix espai.",en:'A study to refresh the look of the bedrooms: light wood, neutral tones and natural light, with the bed, study area and storage worked out in a single space.'}}
 ];
@@ -868,7 +868,7 @@ const renderDoc=()=>{const m=NM[nd.s],p=m.p[0],st=$('#d-stage');
  dstage();
  const i=NEO.indexOf(nd),pr=NEO[(i-1+NEO.length)%NEO.length],nx=NEO[(i+1)%NEO.length];
  $('#d-next').innerHTML=(pr!==nx?`<a href="#neotec/${pr.s}">← ${esc(ntr(pr.t))}</a>`:'')+`<a href="#neotec/${nx.s}">${esc(ntr(nx.t))} →</a>`};
-const nwDate=d=>{const[y,m]=d.split('-').map(Number),s=new Intl.DateTimeFormat({es:'es-ES',ca:'ca-ES',en:'en-GB'}[L],{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));return s.charAt(0).toUpperCase()+s.slice(1)};
+const nwDate=d=>{const[y,m]=d.split('-').map(Number);if(!m)return d;const s=new Intl.DateTimeFormat({es:'es-ES',ca:'ca-ES',en:'en-GB'}[L],{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));return s.charAt(0).toUpperCase()+s.slice(1)};
 const renderNews=()=>{$('#nw-list').innerHTML=NEWS.map(n=>{const pic=m=>`<img src="${esc(m.f)}" alt="" width="${m.w}" height="${m.h}"${m.fit?' class="fit"':''}${fp(m)} loading="lazy" decoding="async">`;
  return `<article><div><figure>${n.h?`<a href="#${n.h}" tabindex="-1" aria-hidden="true">${pic(n.im)}</a>`:pic(n.im)}</figure>${n.g?`<div class="nwg">${n.g.map(m=>`<span style="flex:${m.w/m.h} 1 0;aspect-ratio:${m.w}/${m.h}">${pic(m)}</span>`).join('')}</div>`:''}</div><div><time datetime="${n.d}">${esc(nwDate(n.d))}</time><h2>${esc(tr(n.t))}</h2><p>${esc(tr(n.x))}</p>${n.h?`<a class="more" href="#${n.h}" aria-label="${esc(t('nw.more')+': '+tr(n.t))}">${esc(t('nw.more'))}</a>`:''}</div></article>`}).join('')};
 const renderAll=()=>{renderStatic();renderNews();renderList();renderSearch();heroText();renderNeo();if(cur&&view==='pj')renderProject()};
